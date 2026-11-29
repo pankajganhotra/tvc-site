@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ReleaseBoard, type BoardApp } from "@/components/home/release-board";
+import { OwnApps } from "@/components/own-apps";
 import { Reveal } from "@/components/home/reveal";
 import { SiteHeader, button, frame } from "@/components/site-chrome";
 import { appMedia } from "@/content/media";
@@ -43,7 +44,7 @@ function boardApps(apps: App[]): BoardApp[] {
     const links: BoardApp["links"] = [];
     if (isTesting(app)) links.push({ label: "Join the test", href: testPagePath(app) });
     if (app.quickInstallUrl) links.push({ label: "Quick install", href: app.quickInstallUrl, external: true });
-    if (app.status === "production" || isTesting(app)) links.push({ label: "Google Play", href: playStoreUrl(app), external: true });
+    if (app.status === "production") links.push({ label: "Google Play", href: playStoreUrl(app), external: true });
     links.push({ label: "About the app", href: urls.page });
     return {
       slug: app.slug,
@@ -243,6 +244,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-12 text-muted">Names withheld under NDA; references on request.</p>
+          <OwnApps />
         </section>
 
         {/* Process: the weekly loop as one bar, each stage as long as it really takes */}
@@ -330,6 +332,11 @@ export default function Home() {
               </a>
             </li>
           )}
+          <li>
+            <Link href="/apps" className="hover:text-ink">
+              Apps
+            </Link>
+          </li>
           <li>
             <Link href="/privacy" className="hover:text-ink">
               Privacy

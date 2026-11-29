@@ -48,7 +48,7 @@ export function SiteFooter() {
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-4 md:col-start-9 md:flex-col">
-          <li><Link href="/#apps" className={textLink}>Our apps</Link></li>
+          <li><Link href="/apps" className={textLink}>Apps</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
           <li><a href={`mailto:${developer.supportEmail}`} className={textLink}>{developer.supportEmail}</a></li>
         </ul>

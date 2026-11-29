@@ -111,6 +111,21 @@ export function playStoreUrl(app: App): string {
   return `https://play.google.com/store/apps/details?id=${app.packageName}`;
 }
 
+/**
+ * Where a visitor should land for an app. Public store pages only exist in production; on a testing track
+ * they 404, so those apps go to our "Join the test" page. Null when the app is not on Play yet.
+ */
+export function playLink(app: App): { href: string; external: boolean } | null {
+  if (app.status === "production") return { href: playStoreUrl(app), external: true };
+  if (isTesting(app)) return { href: testPagePath(app), external: false };
+  return null;
+}
+
+/** TVC's own apps that are on Play (any track), for the homepage strip and the /apps list. */
+export function getPlayApps(): App[] {
+  return getPublicApps().filter(onPlay);
+}
+
 export function appUrls(app: App) {
   const { website, domain } = getShared().developer;
   const base = `${website}/apps/${app.slug}`;

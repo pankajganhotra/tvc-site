@@ -56,11 +56,6 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
                   {primary.label}
                 </Link>
               ))}
-            {testing && (
-              <a href={playStoreUrl(app)} {...ext} className={textLink}>
-                Open in Google Play
-              </a>
-            )}
             {app.quickInstallUrl && (
               <a href={app.quickInstallUrl} {...ext} className={textLink}>
                 Quick install
