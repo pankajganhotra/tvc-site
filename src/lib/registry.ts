@@ -11,7 +11,7 @@ import {
   type Shared,
 } from "./schema";
 
-// Registry root: a checkout of tvc-core. `scripts/fetch-registry.sh` fills .registry; locally set REGISTRY_DIR=../apps-infra.
+// Registry root: a checkout of tvc-core. `scripts/fetch-registry.sh` fills .registry; locally set REGISTRY_DIR=../tvc-core.
 const ROOT = path.resolve(process.env.REGISTRY_DIR ?? ".registry");
 const APPS_DIR = path.join(ROOT, "apps");
 

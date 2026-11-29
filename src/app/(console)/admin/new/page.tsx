@@ -18,7 +18,7 @@ async function createRequest(formData: FormData) {
   const { name, slug, errors } = validate(form, getApps().map((a) => a.slug));
   if (errors.length) redirect(`/admin/new?error=${encodeURIComponent(errors.join(" "))}`);
 
-  const repo = process.env.TVC_CORE_REPO ?? "apps-infra";
+  const repo = process.env.TVC_CORE_REPO ?? "tvc-core";
   const token = process.env.TVC_CORE_TOKEN;
   if (!token) redirect(`/admin/new?error=${encodeURIComponent("The site has no TVC_CORE_TOKEN, so it can't file the request.")}`);
   const kind = form.kind as Kind;
@@ -49,7 +49,7 @@ export default async function NewAppPage({ searchParams }: PageProps<"/admin/new
   const q = await searchParams;
   const error = typeof q.error === "string" ? q.error : null;
   const created = typeof q.created === "string" && /^\d+$/.test(q.created) ? q.created : null;
-  const repo = process.env.TVC_CORE_REPO ?? "apps-infra";
+  const repo = process.env.TVC_CORE_REPO ?? "tvc-core";
   const field =
     "mt-2 w-full rounded-xl border border-[var(--glass-line)] bg-bg/60 px-4 py-3 text-ink placeholder:text-faint focus:border-accent-text focus:outline-none";
 
