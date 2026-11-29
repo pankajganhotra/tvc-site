@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OwnApps } from "@/components/own-apps";
 import { Reveal } from "@/components/home/reveal";
 import { SiteHeader, button, frame } from "@/components/site-chrome";
 import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
@@ -133,6 +134,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-12 text-muted">Names withheld under NDA; references on request.</p>
+          <OwnApps />
         </section>
 
         {/* Process: the weekly loop as one bar, each stage as long as it really takes */}
