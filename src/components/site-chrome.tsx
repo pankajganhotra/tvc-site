@@ -27,7 +27,7 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
             {l.label}
           </Link>
         ))}
-        <a href={mailto("New project")} className={`${button} bg-ink px-5 text-small text-bg hover:bg-accent hover:text-accent-ink`}>
+        <a href={mailto("New project")} className={`${button} btn-glow rounded-full px-5 text-small`}>
           Start a project
         </a>
       </nav>
@@ -39,15 +39,16 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
 export function SiteFooter() {
   const { developer } = getShared();
   return (
-    <footer className="mt-[var(--section-gap)] bg-surface">
+    <footer className="mt-[var(--section-gap)] border-t border-[var(--glass-line)] bg-[var(--glass)]">
       <div className={`${frame} grid gap-8 py-16 md:grid-cols-12`}>
         <div className="md:col-span-6">
           <Wordmark />
           <p className="mt-4 max-w-[40ch] text-muted">
-            An independent studio in India. We build and ship web platforms, realtime systems and mobile apps.
+            An independent software studio in India. We design, build and ship web platforms, realtime systems and mobile apps for founders.
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-4 md:col-start-9 md:flex-col">
+          <li><Link href="/#work" className={textLink}>Work</Link></li>
           <li><Link href="/apps" className={textLink}>Apps</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
           <li><a href={`mailto:${developer.supportEmail}`} className={textLink}>{developer.supportEmail}</a></li>

@@ -4,7 +4,7 @@ import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
 import { getApps, getKpis, getReleases, readiness } from "@/lib/registry";
 import { Card, LADDER, Pill, day, latestByTrack, num, pct, pullProblem, rung, stamp, tone, toneClass } from "./ui";
 
-export const metadata: Metadata = { title: "Apps console" };
+export const metadata: Metadata = { title: "App Studio" };
 
 // The screen's question: which app needs me next? The ladder answers where each one is on Play;
 // "Needs doing" answers what is stopping it; vitals say whether what's out there is healthy.
@@ -28,7 +28,7 @@ export default function AdminPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-faint">TVC · Google Play</p>
-          <h1 className="mt-1 text-[24px] leading-8 font-semibold tracking-[-0.01em]">Apps</h1>
+          <h1 className="mt-1 text-[32px] leading-10 font-semibold tracking-[-0.02em]">Apps</h1>
           <p className="mt-1 text-muted">
             {rows.length} apps: {counts.map((c) => `${c.n} ${c.label.toLowerCase()}`).join(", ")}.
             {problem && ` Vitals didn't load for ${failed.map((r) => r.app.name).join(" and ")}: ${problem.text}.`}
@@ -36,6 +36,9 @@ export default function AdminPage() {
         </div>
         <div className="flex flex-wrap items-center gap-4">
           {lastPull && <span className="text-faint">KPIs pulled {stamp(lastPull)}</span>}
+          <Link href="/admin/new" className="btn-glow inline-flex h-10 items-center rounded-full px-5 font-semibold whitespace-nowrap">
+            New app
+          </Link>
           {problem?.link && (
             <a href={problem.link} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center rounded-full bg-ink px-4 whitespace-nowrap font-semibold text-bg transition-transform active:scale-[0.97]">
               Turn on the Reporting API

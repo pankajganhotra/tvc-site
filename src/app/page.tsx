@@ -1,224 +1,107 @@
 import Link from "next/link";
-import { ReleaseBoard, type BoardApp } from "@/components/home/release-board";
 import { OwnApps } from "@/components/own-apps";
 import { Reveal } from "@/components/home/reveal";
 import { SiteHeader, button, frame } from "@/components/site-chrome";
-import { appMedia } from "@/content/media";
 import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
-import {
-  appUrls,
-  getPublicApps,
-  getReleases,
-  getShared,
-  hasIcon,
-  isTesting,
-  playStoreUrl,
-  testPagePath,
-} from "@/lib/registry";
-import type { App } from "@/lib/schema";
+import { getShared } from "@/lib/registry";
 
-const STAGE: Record<App["status"], string> = {
-  idea: "Design",
-  development: "Development",
-  internal: "Internal testing",
-  closed: "Closed testing",
-  open: "Open testing",
-  production: "Production on Google Play",
-  suspended: "A pause",
-  archived: "Retirement",
-};
-const TRACK: Record<string, string> = {
-  internal: "Internal testing",
-  alpha: "Closed testing",
-  beta: "Open testing",
-  production: "Production",
-};
-const ORDER: App["status"][] = ["production", "open", "closed", "internal", "development", "idea", "suspended"];
-
-const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
-function boardApps(apps: App[]): BoardApp[] {
-  return apps.map((app) => {
-    const last = getReleases(app.slug).at(-1);
-    const urls = appUrls(app);
-    const links: BoardApp["links"] = [];
-    if (isTesting(app)) links.push({ label: "Join the test", href: testPagePath(app) });
-    if (app.quickInstallUrl) links.push({ label: "Quick install", href: app.quickInstallUrl, external: true });
-    if (app.status === "production") links.push({ label: "Google Play", href: playStoreUrl(app), external: true });
-    links.push({ label: "About the app", href: urls.page });
-    return {
-      slug: app.slug,
-      name: app.name,
-      tagline: app.tagline,
-      stage: STAGE[app.status],
-      hasIcon: hasIcon(app.slug),
-      release: last && {
-        track: TRACK[last.track] ?? last.track,
-        trackId: last.track,
-        versionCode: last.versionCode,
-        date: dateFmt.format(new Date(last.at)),
-        notes: last.notes ?? "",
-      },
-      links,
-      media: appMedia[app.slug],
-    };
-  });
-}
-
-
-const CAST = [
-  { key: "leo", name: "Leo Hart", line: "Underestimated, always one move ahead." },
-  { key: "chloe", name: "Chloe Sterling", line: "Judges you by what you drive." },
-  { key: "richard", name: "Richard Vance", line: "The boss who never says thank you." },
-  { key: "maya", name: "Maya Brooks", line: "Overlooked, until she isn't." },
-  { key: "tyler", name: "Tyler Blake", line: "Rented supercar, borrowed swagger." },
-  { key: "rose", name: "Grandma Rose", line: "Sees through everyone. Says so." },
+const BRIGHTWATER = [
+  { key: "leo", name: "Leo Hart" },
+  { key: "chloe", name: "Chloe Sterling" },
+  { key: "richard", name: "Richard Vance" },
+  { key: "maya", name: "Maya Brooks" },
+  { key: "tyler", name: "Tyler Blake" },
+  { key: "rose", name: "Grandma Rose" },
 ];
 
 export default function Home() {
   const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
-  const apps = [...getPublicApps()].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
-  const board = boardApps(apps);
   const groups = [
     { name: "One-off, in US dollars", items: engagements.filter((e) => e.id === "sprint") },
     { name: "Monthly, in US dollars", items: engagements.filter((e) => e.id !== "sprint") },
   ];
   const price = (starts: string) => starts.replace(/^from \$/, "from ").replace(/k\b/, ",000").replace("4.5,000", "4,500");
 
-  const lines = [
-    {
-      id: "apps",
-      title: "Apps",
-      body: `${apps.length} Android apps of our own, from a brick breaker to a calorie tracker that reads Indian thalis.`,
-      href: "#apps",
-      cta: "See every app",
-      img: "/studio/pw-log.jpg",
-    },
-    {
-      id: "web",
-      title: "Websites and SaaS",
-      body: "Web platforms, realtime systems and dashboards for founders, from the first Figma frame to production.",
-      href: "#work",
-      cta: "See client work",
-      img: null,
-    },
-    {
-      id: "content",
-      title: "AI content",
-      body: "Brightwater, a Pixar-style world of short reversal stories, made with our own reel pipeline.",
-      href: "#content",
-      cta: "Meet the cast",
-      img: "/studio/bw-chloe.jpg",
-    },
-    {
-      id: "trading",
-      title: "Trading research",
-      body: "We backtest systematic strategies on index options before a single rupee goes in. Research first, always.",
-      href: null,
-      cta: null,
-      img: null,
-    },
-  ];
-
   return (
-    <div className="live min-h-full">
+    <div className="live aurora aurora-top min-h-full">
       <Reveal />
       <SiteHeader
         links={[
-          { label: "Apps", href: "#apps" },
-          { label: "Content", href: "#content" },
+          { label: "Services", href: "#services" },
+          { label: "Reelfarm", href: "#reelfarm", wide: true },
           { label: "Work", href: "#work", wide: true },
           { label: "Pricing", href: "#pricing", wide: true },
+          { label: "Contact", href: "#contact" },
         ]}
       />
 
       <main>
-        {/* Hero: who TVC is for and what it does; the app showcase lives further down */}
-        <section className={`${frame} pt-10 pb-20 md:pt-20 md:pb-28`}>
-          <h1 className="max-w-[16ch] text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
-            We build apps, websites and AI shows, and ship every week.
+        {/* Hero: who TVC is for and what it does */}
+        <section><div className={`${frame} pt-16 pb-24 md:pt-28 md:pb-36`}>
+          <h1 className="max-w-[15ch] text-[clamp(3rem,7.5vw,7.25rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
+            We design and build software for founders, and ship every week.
           </h1>
           <p className="mt-8 max-w-[52ch] text-lead leading-[1.45] text-muted">
-            TVC is an independent studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
+            TVC is an independent software studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
             Figma frame to production.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={mail("New project")} className={`${button} rounded-full bg-accent font-medium text-accent-ink hover:bg-ink`}>
+            <a href={mail("New project")} className={`${button} rounded-full btn-glow font-medium`}>
               Start a project
             </a>
-            <a href="#work" className={`${button} rounded-full font-medium shadow-[inset_0_0_0_1px_var(--surface-2)] hover:bg-surface`}>
+            <a href="#work" className={`${button} rounded-full glass font-medium hover:bg-surface`}>
               See work
             </a>
           </div>
-        </section>
-
-        {/* Four business lines as one quiet row; the screens above carry the colour */}
-        <section aria-label="What TVC does" className={`${frame} grid gap-x-8 gap-y-10 border-t border-surface-2 pt-10 sm:grid-cols-2 lg:grid-cols-4`}>
-          {lines.map((l) => {
-            const inner = (
-              <>
-                <h2 className="text-lead leading-[1.15] font-semibold tracking-[-0.02em]">{l.title}</h2>
-                <p className="mt-3 max-w-[34ch] text-body leading-[1.5] text-muted">{l.body}</p>
-                {l.img && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={l.img} alt="" width={320} height={240} loading="lazy" className="mt-6 aspect-[4/3] w-full rounded-xl bg-surface object-cover object-top" />
-                )}
-                {l.cta && <span className="mt-auto pt-5 font-medium text-accent-text underline decoration-1 underline-offset-[6px] group-hover:text-ink">{l.cta}</span>}
-              </>
-            );
-            const cls = "group flex flex-col";
-            return l.href ? (
-              <a key={l.id} href={l.href} className={cls}>
-                {inner}
-              </a>
-            ) : (
-              <div key={l.id} className={cls}>
-                {inner}
-              </div>
-            );
-          })}
-        </section>
-
-        {/* Our apps: the live release board */}
-        <section id="apps" className="scroll-mt-6 pt-16">
-          <ReleaseBoard apps={board} initial={board.some((b) => b.slug === "platewise") ? "platewise" : (board[0]?.slug ?? "")} />
-        </section>
-
-        {/* Content: the Brightwater cast */}
-        <section id="content" className="mt-28 scroll-mt-6 bg-surface py-20 md:py-28">
-          <div className={frame}>
-            <div className="grid gap-8 md:grid-cols-12 md:items-end">
-              <h2 className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.04em] md:col-span-7">Brightwater</h2>
-              <p className="max-w-[44ch] text-lead leading-[1.45] text-muted md:col-span-5">
-                A sunny city where the people who judge by money keep getting outplayed by the people they underestimate. Short Pixar-style
-                reels, coming to Instagram and YouTube Shorts.
-              </p>
-            </div>
-            <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-              {CAST.map((c) => (
-                <li key={c.key}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-surface-2 object-cover" />
-                  <p className="mt-3 font-semibold">{c.name}</p>
-                  <p className="text-small text-muted">{c.line}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        </div></section>
 
         {/* Services: four short statements in a grid instead of four full screens */}
         <section id="services" className={`${frame} scroll-mt-6 pt-28`}>
           <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">For founders</h2>
           <ul className="mt-12 grid gap-3 md:grid-cols-2">
             {serviceFields.map((f, i) => (
-              <li key={f.id} className={`rounded-3xl p-8 md:p-10 ${i === 0 ? "bg-ink text-bg" : "bg-surface"}`}>
+              <li key={f.id} className={`rounded-3xl p-8 md:p-10 ${i === 0 ? "tile-accent" : "glass"}`}>
                 <h3 className="text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{f.phrase}</h3>
-                <p className={`mt-5 max-w-[48ch] ${i === 0 ? "text-bg/80" : "text-muted"}`}>{f.detail}</p>
+                <p className={`mt-5 max-w-[48ch] ${i === 0 ? "text-ink/80" : "text-muted"}`}>{f.detail}</p>
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* In-house product: Reelfarm, with Brightwater as what it makes */}
+        <section id="reelfarm" className={`${frame} scroll-mt-6 pt-28`}>
+          <div className="tile-accent grid gap-10 rounded-[2rem] p-8 md:grid-cols-12 md:p-14 [&>*]:min-w-0">
+            <div className="md:col-span-5">
+              <p className="text-small text-accent-text">Our own product</p>
+              <h2 className="mt-3 text-head leading-[1] font-semibold tracking-[-0.035em]">Reelfarm, our AI video studio</h2>
+              <p className="mt-6 max-w-[44ch] text-ink/80">
+                It writes a series, keeps the same cast across episodes, voices every line, renders short videos and schedules them to YouTube and
+                Instagram. Brightwater, a Pixar-style series of short reversal stories, is what it makes. We build the same kind of AI pipeline for
+                clients.
+              </p>
+              <ol aria-label="How Reelfarm works" className="mt-8 flex flex-wrap items-center gap-2 text-small">
+                {["Script", "Storyboard", "Voice", "Render", "Publish"].map((step, i) => (
+                  <li key={step} className="flex items-center gap-2">
+                    {i > 0 && <span aria-hidden className="text-faint">→</span>}
+                    <span className="glass rounded-full px-3 py-1">{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <a href={mail("An AI pipeline like Reelfarm")} className={`${button} btn-glow mt-10 rounded-full font-medium`}>
+                Build one with us
+              </a>
+            </div>
+            <ul aria-label="The Brightwater cast" className="grid grid-cols-3 gap-3 md:col-span-7">
+              {BRIGHTWATER.map((c) => (
+                <li key={c.key}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character made with Reelfarm`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-surface object-cover" />
+                  <p className="mt-2 text-small font-medium">{c.name}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* Client work */}
@@ -226,20 +109,27 @@ export default function Home() {
           <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">Client work</h2>
           <dl className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
             {proof.map((p) => (
-              <div key={p.label} className="flex flex-col-reverse rounded-3xl bg-surface p-6">
+              <div key={p.label} className="flex flex-col-reverse rounded-3xl glass p-6">
                 <dt className="mt-3 text-small text-muted">{p.label}</dt>
                 <dd className="text-[clamp(2.25rem,1.5rem+2.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] tabular-nums">{p.value}</dd>
               </div>
             ))}
           </dl>
-          <ul className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+          <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {work.map((w) => (
-              <li key={w.id}>
-                <h3 className="text-lead leading-[1.3] font-semibold">{w.title}</h3>
-                <p className="mt-1 text-small text-muted">
-                  {w.sector}, {w.years}. {w.stack.join(", ")}
+              <li key={w.id} className="glass flex flex-col rounded-3xl p-8">
+                <p className="text-small text-accent-text">
+                  {w.sector}, {w.years}
                 </p>
-                <p className="mt-4 max-w-[52ch]">{w.outcome}</p>
+                <h3 className="mt-2 text-lead leading-[1.25] font-semibold">{w.title}</h3>
+                <p className="mt-4 max-w-[52ch] text-muted">{w.outcome}</p>
+                <ul aria-label="Stack" className="mt-auto flex flex-wrap gap-2 pt-6">
+                  {w.stack.map((t) => (
+                    <li key={t} className="rounded-full border border-[var(--glass-line)] px-3 py-1 text-small text-ink/80">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -254,9 +144,9 @@ export default function Home() {
             {processStages.map((s, i) => {
                             return (
                 <li key={s.title} className="flex min-w-0 flex-col md:min-w-[12rem]" style={{ flexGrow: s.weight, flexBasis: 0 }}>
-                  <div className={`rounded-3xl p-6 md:min-h-[11rem] ${i === 0 ? "bg-ink text-bg" : "bg-surface"}`}>
+                  <div className={`rounded-3xl p-6 md:min-h-[11rem] ${i === 0 ? "tile-accent" : "glass"}`}>
                     <p className="text-lead leading-[1.15] font-semibold">{s.duration}</p>
-                    <p className={`mt-2 ${i === 0 ? "text-bg/80" : "text-muted"}`}>{s.detail}</p>
+                    <p className={`mt-2 ${i === 0 ? "text-ink/80" : "text-muted"}`}>{s.detail}</p>
                   </div>
                 </li>
               );
@@ -278,7 +168,7 @@ export default function Home() {
             </div>
             <div className="grid gap-3 md:col-span-8 lg:grid-cols-2 [&>*]:min-w-0">
               {groups.map((g) => (
-                <div key={g.name} className="rounded-3xl bg-surface p-8">
+                <div key={g.name} className="rounded-3xl glass p-8">
                   <h3 className="text-lead font-semibold">{g.name}</h3>
                   <ul className="mt-6 space-y-6">
                     {g.items.map((e) => (
@@ -301,13 +191,13 @@ export default function Home() {
 
         {/* The close */}
         <section id="contact" className={`${frame} pt-28`}>
-          <div className="rounded-[2rem] bg-ink px-6 py-16 text-bg md:px-14 md:py-24">
+          <div className="aurora rounded-[2rem] glass px-6 py-16 md:px-14 md:py-24">
             <h2 className="text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]">Ship yours with us.</h2>
             <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
-              <p className="text-lead leading-[1.45] text-bg/85 md:col-span-6">
+              <p className="text-lead leading-[1.45] text-ink/80 md:col-span-6">
                 Tell us what you&rsquo;re building and when it needs to be live. We reply within a working day.
               </p>
-              <a href={mail("New project")} className={`${button} min-h-14 rounded-full bg-accent font-medium text-accent-ink hover:bg-bg hover:text-ink md:col-span-3 md:col-start-10`}>
+              <a href={mail("New project")} className={`${button} min-h-14 rounded-full btn-glow font-medium md:col-span-3 md:col-start-10`}>
                 Start a project
               </a>
             </div>
@@ -332,11 +222,6 @@ export default function Home() {
               </a>
             </li>
           )}
-          <li>
-            <Link href="/apps" className="hover:text-ink">
-              Apps
-            </Link>
-          </li>
           <li>
             <Link href="/privacy" className="hover:text-ink">
               Privacy

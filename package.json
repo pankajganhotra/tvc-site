@@ -15,7 +15,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "tsx scripts/validate.ts",
-    "tvc": "python3 tools/tvc.py"
+    "tvc": "python3 tools/tvc.py",
+    "test": "tsx --test 'src/**/*.test.ts'"
   },
   "dependencies": {
     "next": "16.4.6",
