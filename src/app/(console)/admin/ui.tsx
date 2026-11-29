@@ -59,7 +59,7 @@ export function Pill({ children, tone }: { children: React.ReactNode; tone?: "po
   return <span className={`inline-flex h-5 flex-none items-center rounded-full px-2 text-[12px] font-medium whitespace-nowrap ${c}`}>{children}</span>;
 }
 
-/** A card: one lightness step above the ground, no border, no shadow. */
+/** A card: a frosted glass panel on the midnight ground. */
 export function Card({
   title,
   aside,
@@ -75,7 +75,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`flex flex-col rounded-2xl bg-surface p-5 ${className}`}>
+    <section className={`glass flex flex-col rounded-2xl p-5 ${className}`}>
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-[16px] font-semibold">{title}</h2>
         {aside && <div className="text-faint">{aside}</div>}

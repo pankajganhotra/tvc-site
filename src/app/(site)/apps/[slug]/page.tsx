@@ -48,11 +48,11 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           <div className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" data-step={2}>
             {primary &&
               (primary.external ? (
-                <a href={primary.href} {...ext} className={`${button} bg-accent text-accent-ink hover:bg-ink hover:text-bg`}>
+                <a href={primary.href} {...ext} className={`${button} btn-glow rounded-full`}>
                   {primary.label}
                 </a>
               ) : (
-                <Link href={primary.href} className={`${button} bg-accent text-accent-ink hover:bg-ink hover:text-bg`}>
+                <Link href={primary.href} className={`${button} btn-glow rounded-full`}>
                   {primary.label}
                 </Link>
               ))}
@@ -84,13 +84,13 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
         {/* Without footage or a screenshot the icon is the picture, so it takes a wider column */}
         <div className={`rise ${media ? "md:col-span-4 md:col-start-9" : "md:col-span-5 md:col-start-8"}`} data-step={1}>
           {media?.kind === "video" ? (
-            <video src={media.src} poster={media.poster} autoPlay muted loop playsInline aria-label={media.alt} className="aspect-[9/16] w-full bg-surface object-cover" />
+            <video src={media.src} poster={media.poster} autoPlay muted loop playsInline aria-label={media.alt} className="aspect-[9/16] w-full rounded-[2rem] bg-surface object-cover" />
           ) : media ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={media.src} alt={media.alt} width={720} height={1440} className="aspect-[9/16] w-full bg-surface object-cover" />
+            <img src={media.src} alt={media.alt} width={720} height={1440} className="aspect-[9/16] w-full rounded-[2rem] bg-surface object-cover" />
           ) : hasIcon(app.slug) ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/app-icons/${app.slug}.png`} alt={`${app.name} app icon`} width={512} height={512} className="aspect-square w-full bg-surface object-cover" />
+            <img src={`/app-icons/${app.slug}.png`} alt={`${app.name} app icon`} width={512} height={512} className="aspect-square w-full rounded-[2rem] bg-surface object-cover shadow-[0_30px_80px_-30px_rgb(123_97_255/0.6)]" />
           ) : (
             <div aria-hidden className="flex aspect-square w-full items-center justify-center bg-surface font-display text-display font-light text-muted">
               {app.name.slice(0, 2)}
@@ -126,7 +126,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       {/* The latest release, straight from the registry */}
       {last && (
-        <section className="mt-[var(--section-gap)] bg-surface p-[var(--margin)] md:p-12">
+        <section className="glass mt-[var(--section-gap)] rounded-3xl p-[var(--margin)] md:p-12">
           <h2 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]">Latest release</h2>
           <dl className="rise mt-10 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
             <div>

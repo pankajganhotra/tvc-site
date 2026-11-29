@@ -19,7 +19,7 @@ export default async function TestPage({ params }: PageProps<"/apps/[slug]/test"
   if (!isTesting(app)) notFound();
   const testers = testersFor(app);
   // `!` beats the `.policy a` link styling from PolicyShell.
-  const btn = `${button} mt-2 bg-accent !text-accent-ink !no-underline hover:bg-ink hover:!text-bg`;
+  const btn = `${button} btn-glow mt-2 rounded-full !text-accent-ink !no-underline`;
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
   const steps = [
     {
