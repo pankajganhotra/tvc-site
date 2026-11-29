@@ -4,6 +4,15 @@ import { SiteHeader, button, frame } from "@/components/site-chrome";
 import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
 import { getShared } from "@/lib/registry";
 
+const BRIGHTWATER = [
+  { key: "leo", name: "Leo Hart" },
+  { key: "chloe", name: "Chloe Sterling" },
+  { key: "richard", name: "Richard Vance" },
+  { key: "maya", name: "Maya Brooks" },
+  { key: "tyler", name: "Tyler Blake" },
+  { key: "rose", name: "Grandma Rose" },
+];
+
 export default function Home() {
   const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
@@ -19,6 +28,7 @@ export default function Home() {
       <SiteHeader
         links={[
           { label: "Services", href: "#services" },
+          { label: "Reelfarm", href: "#reelfarm", wide: true },
           { label: "Work", href: "#work", wide: true },
           { label: "Pricing", href: "#pricing", wide: true },
           { label: "Contact", href: "#contact" },
@@ -56,6 +66,41 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* In-house product: Reelfarm, with Brightwater as what it makes */}
+        <section id="reelfarm" className={`${frame} scroll-mt-6 pt-28`}>
+          <div className="tile-accent grid gap-10 rounded-[2rem] p-8 md:grid-cols-12 md:p-14 [&>*]:min-w-0">
+            <div className="md:col-span-5">
+              <p className="text-small text-accent-text">Our own product</p>
+              <h2 className="mt-3 text-head leading-[1] font-semibold tracking-[-0.035em]">Reelfarm, our AI video studio</h2>
+              <p className="mt-6 max-w-[44ch] text-ink/80">
+                It writes a series, keeps the same cast across episodes, voices every line, renders short videos and schedules them to YouTube and
+                Instagram. Brightwater, a Pixar-style series of short reversal stories, is what it makes. We build the same kind of AI pipeline for
+                clients.
+              </p>
+              <ol aria-label="How Reelfarm works" className="mt-8 flex flex-wrap items-center gap-2 text-small">
+                {["Script", "Storyboard", "Voice", "Render", "Publish"].map((step, i) => (
+                  <li key={step} className="flex items-center gap-2">
+                    {i > 0 && <span aria-hidden className="text-faint">→</span>}
+                    <span className="glass rounded-full px-3 py-1">{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <a href={mail("An AI pipeline like Reelfarm")} className={`${button} btn-glow mt-10 rounded-full font-medium`}>
+                Build one with us
+              </a>
+            </div>
+            <ul aria-label="The Brightwater cast" className="grid grid-cols-3 gap-3 md:col-span-7">
+              {BRIGHTWATER.map((c) => (
+                <li key={c.key}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character made with Reelfarm`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-surface object-cover" />
+                  <p className="mt-2 text-small font-medium">{c.name}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* Client work */}
