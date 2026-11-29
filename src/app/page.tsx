@@ -1,145 +1,38 @@
 import Link from "next/link";
-import { ReleaseBoard, type BoardApp } from "@/components/home/release-board";
 import { Reveal } from "@/components/home/reveal";
 import { SiteHeader, button, frame } from "@/components/site-chrome";
-import { appMedia } from "@/content/media";
 import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
-import {
-  appUrls,
-  getPublicApps,
-  getReleases,
-  getShared,
-  hasIcon,
-  isTesting,
-  playStoreUrl,
-  testPagePath,
-} from "@/lib/registry";
-import type { App } from "@/lib/schema";
-
-const STAGE: Record<App["status"], string> = {
-  idea: "Design",
-  development: "Development",
-  internal: "Internal testing",
-  closed: "Closed testing",
-  open: "Open testing",
-  production: "Production on Google Play",
-  suspended: "A pause",
-  archived: "Retirement",
-};
-const TRACK: Record<string, string> = {
-  internal: "Internal testing",
-  alpha: "Closed testing",
-  beta: "Open testing",
-  production: "Production",
-};
-const ORDER: App["status"][] = ["production", "open", "closed", "internal", "development", "idea", "suspended"];
-
-const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
-function boardApps(apps: App[]): BoardApp[] {
-  return apps.map((app) => {
-    const last = getReleases(app.slug).at(-1);
-    const urls = appUrls(app);
-    const links: BoardApp["links"] = [];
-    if (isTesting(app)) links.push({ label: "Join the test", href: testPagePath(app) });
-    if (app.quickInstallUrl) links.push({ label: "Quick install", href: app.quickInstallUrl, external: true });
-    if (app.status === "production" || isTesting(app)) links.push({ label: "Google Play", href: playStoreUrl(app), external: true });
-    links.push({ label: "About the app", href: urls.page });
-    return {
-      slug: app.slug,
-      name: app.name,
-      tagline: app.tagline,
-      stage: STAGE[app.status],
-      hasIcon: hasIcon(app.slug),
-      release: last && {
-        track: TRACK[last.track] ?? last.track,
-        trackId: last.track,
-        versionCode: last.versionCode,
-        date: dateFmt.format(new Date(last.at)),
-        notes: last.notes ?? "",
-      },
-      links,
-      media: appMedia[app.slug],
-    };
-  });
-}
-
-
-const CAST = [
-  { key: "leo", name: "Leo Hart", line: "Underestimated, always one move ahead." },
-  { key: "chloe", name: "Chloe Sterling", line: "Judges you by what you drive." },
-  { key: "richard", name: "Richard Vance", line: "The boss who never says thank you." },
-  { key: "maya", name: "Maya Brooks", line: "Overlooked, until she isn't." },
-  { key: "tyler", name: "Tyler Blake", line: "Rented supercar, borrowed swagger." },
-  { key: "rose", name: "Grandma Rose", line: "Sees through everyone. Says so." },
-];
+import { getShared } from "@/lib/registry";
 
 export default function Home() {
   const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
-  const apps = [...getPublicApps()].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
-  const board = boardApps(apps);
   const groups = [
     { name: "One-off, in US dollars", items: engagements.filter((e) => e.id === "sprint") },
     { name: "Monthly, in US dollars", items: engagements.filter((e) => e.id !== "sprint") },
   ];
   const price = (starts: string) => starts.replace(/^from \$/, "from ").replace(/k\b/, ",000").replace("4.5,000", "4,500");
 
-  const lines = [
-    {
-      id: "apps",
-      title: "Apps",
-      body: `${apps.length} Android apps of our own, from a brick breaker to a calorie tracker that reads Indian thalis.`,
-      href: "#apps",
-      cta: "See every app",
-      img: "/studio/pw-log.jpg",
-    },
-    {
-      id: "web",
-      title: "Websites and SaaS",
-      body: "Web platforms, realtime systems and dashboards for founders, from the first Figma frame to production.",
-      href: "#work",
-      cta: "See client work",
-      img: null,
-    },
-    {
-      id: "content",
-      title: "AI content",
-      body: "Brightwater, a Pixar-style world of short reversal stories, made with our own reel pipeline.",
-      href: "#content",
-      cta: "Meet the cast",
-      img: "/studio/bw-chloe.jpg",
-    },
-    {
-      id: "trading",
-      title: "Trading research",
-      body: "We backtest systematic strategies on index options before a single rupee goes in. Research first, always.",
-      href: null,
-      cta: null,
-      img: null,
-    },
-  ];
-
   return (
     <div className="live min-h-full">
       <Reveal />
       <SiteHeader
         links={[
-          { label: "Apps", href: "#apps" },
-          { label: "Content", href: "#content" },
+          { label: "Services", href: "#services" },
           { label: "Work", href: "#work", wide: true },
           { label: "Pricing", href: "#pricing", wide: true },
+          { label: "Contact", href: "#contact" },
         ]}
       />
 
       <main>
-        {/* Hero: who TVC is for and what it does; the app showcase lives further down */}
+        {/* Hero: who TVC is for and what it does */}
         <section className={`${frame} pt-10 pb-20 md:pt-20 md:pb-28`}>
           <h1 className="max-w-[16ch] text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
-            We build apps, websites and AI shows, and ship every week.
+            We design and build software for founders, and ship every week.
           </h1>
           <p className="mt-8 max-w-[52ch] text-lead leading-[1.45] text-muted">
-            TVC is an independent studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
+            TVC is an independent software studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
             Figma frame to production.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
@@ -149,61 +42,6 @@ export default function Home() {
             <a href="#work" className={`${button} rounded-full font-medium shadow-[inset_0_0_0_1px_var(--surface-2)] hover:bg-surface`}>
               See work
             </a>
-          </div>
-        </section>
-
-        {/* Four business lines as one quiet row; the screens above carry the colour */}
-        <section aria-label="What TVC does" className={`${frame} grid gap-x-8 gap-y-10 border-t border-surface-2 pt-10 sm:grid-cols-2 lg:grid-cols-4`}>
-          {lines.map((l) => {
-            const inner = (
-              <>
-                <h2 className="text-lead leading-[1.15] font-semibold tracking-[-0.02em]">{l.title}</h2>
-                <p className="mt-3 max-w-[34ch] text-body leading-[1.5] text-muted">{l.body}</p>
-                {l.img && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={l.img} alt="" width={320} height={240} loading="lazy" className="mt-6 aspect-[4/3] w-full rounded-xl bg-surface object-cover object-top" />
-                )}
-                {l.cta && <span className="mt-auto pt-5 font-medium text-accent-text underline decoration-1 underline-offset-[6px] group-hover:text-ink">{l.cta}</span>}
-              </>
-            );
-            const cls = "group flex flex-col";
-            return l.href ? (
-              <a key={l.id} href={l.href} className={cls}>
-                {inner}
-              </a>
-            ) : (
-              <div key={l.id} className={cls}>
-                {inner}
-              </div>
-            );
-          })}
-        </section>
-
-        {/* Our apps: the live release board */}
-        <section id="apps" className="scroll-mt-6 pt-16">
-          <ReleaseBoard apps={board} initial={board.some((b) => b.slug === "platewise") ? "platewise" : (board[0]?.slug ?? "")} />
-        </section>
-
-        {/* Content: the Brightwater cast */}
-        <section id="content" className="mt-28 scroll-mt-6 bg-surface py-20 md:py-28">
-          <div className={frame}>
-            <div className="grid gap-8 md:grid-cols-12 md:items-end">
-              <h2 className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.04em] md:col-span-7">Brightwater</h2>
-              <p className="max-w-[44ch] text-lead leading-[1.45] text-muted md:col-span-5">
-                A sunny city where the people who judge by money keep getting outplayed by the people they underestimate. Short Pixar-style
-                reels, coming to Instagram and YouTube Shorts.
-              </p>
-            </div>
-            <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-              {CAST.map((c) => (
-                <li key={c.key}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-surface-2 object-cover" />
-                  <p className="mt-3 font-semibold">{c.name}</p>
-                  <p className="text-small text-muted">{c.line}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
