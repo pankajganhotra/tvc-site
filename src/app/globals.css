@@ -229,31 +229,116 @@ pre {
  * Colour comes from the real app screens and reel frames; the chrome stays quiet.
  * Scoped to .live so the app pages, policies and admin keep the dark editorial tokens above.
  */
+/*
+ * .live: the dark, premium theme for the site and the App Studio.
+ * Midnight-blue ground (never flat black), frosted glass surfaces, one glowing accent pair
+ * (iris → cyan). Boldness lives in one place: the aurora behind the hero and the close.
+ */
 .live {
-  --bg: #f5f6f7;
-  --surface: #ebedf0;
-  --surface-2: #dfe2e6;
-  --ink: #16181d;
-  --muted: #5b606b;
-  --accent: #2b50ff;
+  --bg: #080b16;
+  --surface: #10162a;
+  --surface-2: #1b2340;
+  --ink: #edf0fa;
+  --muted: #a3abc4;
+  --faint: #737c98;
+  --accent: #7b61ff;
+  --accent-2: #22d3ee;
   --accent-ink: #ffffff;
-  --accent-text: #1f3fd6;
-  color-scheme: light;
+  --accent-text: #b2a6ff;
+  --glass: rgb(255 255 255 / 0.045);
+  --glass-line: rgb(255 255 255 / 0.09);
+  --pill-pos-bg: #0f2a22;
+  --pill-neg-bg: #2e1621;
+  color-scheme: dark;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-size: var(--step-body);
-  line-height: 1.55;
-}
-body:has(.live) {
-  background: #f5f6f7;
 }
 .live :focus-visible {
-  outline-color: var(--accent);
+  outline-color: var(--accent-text);
 }
 .live ::selection {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+/* Pages on the dark theme paint the whole canvas, so overscroll and smooth-scroll never flash the old ground. */
+html:has(.live),
+html:has(.live) body {
+  background: #080b16;
+}
+
+/* Frosted panel: a faint fill, a hairline, and a brighter top edge like light catching glass. */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(14px);
+}
+/* The highlighted tile (first service, first process stage): accent-tinted glass. */
+.tile-accent {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgb(123 97 255 / 0.38), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, rgb(34 211 238 / 0.18), transparent 60%),
+    var(--surface);
+  border: 1px solid rgb(178 166 255 / 0.28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 60px -30px rgb(123 97 255 / 0.6);
+}
+/* The primary action glows in the accent. */
+.btn-glow {
+  background: linear-gradient(135deg, var(--accent), #5b8cff 60%, var(--accent-2));
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12) inset, 0 10px 30px -8px rgb(123 97 255 / 0.7);
+}
+.btn-glow:hover {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2) inset, 0 14px 40px -8px rgb(34 211 238 / 0.6);
+}
+/* Aurora: two soft light fields drifting behind a section, over a fine grid that fades out. */
+.aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.aurora::before {
+  inset: -30% -10% auto -10%;
+  height: 120%;
+  background:
+    radial-gradient(40% 50% at 25% 40%, rgb(123 97 255 / 0.45), transparent 70%),
+    radial-gradient(35% 45% at 75% 30%, rgb(34 211 238 / 0.28), transparent 70%),
+    radial-gradient(30% 40% at 55% 70%, rgb(91 140 255 / 0.25), transparent 70%);
+  filter: blur(40px);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+.aurora::after {
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent 75%);
+}
+/* Page-level variant: the glow sits behind the header and hero only, not the whole page height. */
+.aurora-top::before {
+  inset: -240px -10% auto -10%;
+  height: 1300px;
+}
+.aurora-top::after {
+  inset: 0 0 auto 0;
+  height: 1100px;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-3%, 0, 0) scale(1); }
+  to { transform: translate3d(3%, 4%, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before { animation: none; }
 }
 
 /* The hero wall: real app screens and reel frames drifting up in columns at different speeds. */

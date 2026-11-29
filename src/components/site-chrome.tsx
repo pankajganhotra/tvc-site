@@ -27,7 +27,7 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
             {l.label}
           </Link>
         ))}
-        <a href={mailto("New project")} className={`${button} bg-ink px-5 text-small text-bg hover:bg-accent hover:text-accent-ink`}>
+        <a href={mailto("New project")} className={`${button} btn-glow rounded-full px-5 text-small`}>
           Start a project
         </a>
       </nav>
@@ -39,7 +39,7 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
 export function SiteFooter() {
   const { developer } = getShared();
   return (
-    <footer className="mt-[var(--section-gap)] bg-surface">
+    <footer className="mt-[var(--section-gap)] border-t border-[var(--glass-line)] bg-[var(--glass)]">
       <div className={`${frame} grid gap-8 py-16 md:grid-cols-12`}>
         <div className="md:col-span-6">
           <Wordmark />
