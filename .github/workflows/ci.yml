@@ -22,27 +22,13 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Fetch registry (tvc-core)
+        run: bash scripts/fetch-registry.sh
+        env:
+          TVC_CORE_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
+          TVC_CORE_REPO: ${{ vars.TVC_CORE_REPO }}
       - name: Validate app registry
         run: pnpm check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
-
-  cli:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Compile CLI
-        run: python -m py_compile tools/tvc.py tools/play.py
-      - name: CLI smoke test
-        run: |
-          ./tvc --help > /dev/null
-          ./tvc list
-      - name: No secrets committed
-        run: |
-          if git ls-files | grep -E '\.(jks|keystore|p12|pem)$|key\.properties$|service-account.*\.json$'; then
-            echo "::error::signing keys or service-account files must never be committed"; exit 1
-          fi

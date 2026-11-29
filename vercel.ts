@@ -5,7 +5,7 @@ import { routes, type VercelConfig } from "@vercel/config/v1";
 // every PR gets a preview URL, every push to main goes to production.
 export const config: VercelConfig = {
   framework: "nextjs",
-  buildCommand: "pnpm check && pnpm build",
+  buildCommand: "bash scripts/fetch-registry.sh && pnpm check && pnpm build",
   installCommand: "pnpm install --frozen-lockfile",
   redirects: [
     {
