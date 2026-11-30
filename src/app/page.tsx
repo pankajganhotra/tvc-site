@@ -14,6 +14,13 @@ const BRIGHTWATER = [
   { key: "rose", name: "Grandma Rose" },
 ];
 
+const HERO_SCENES = [
+  { key: "lobby", alt: "The Brightwater lobby, a scene made with Reelfarm" },
+  { key: "rooftop", alt: "The Brightwater rooftop, a scene made with Reelfarm" },
+  { key: "ballroom", alt: "The Brightwater ballroom, a scene made with Reelfarm" },
+  { key: "showroom", alt: "The Brightwater showroom, a scene made with Reelfarm" },
+];
+
 export default function Home() {
   const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
@@ -34,32 +41,43 @@ export default function Home() {
 
       <main>
         {/* Hero: who TVC is for and what it does */}
-        <section><div className={`${frame} pt-16 pb-24 md:pt-28 md:pb-36`}>
-          <h1 className="max-w-[15ch] text-[clamp(3rem,7.5vw,7.25rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
-            We design and build software for founders, and ship every week.
-          </h1>
-          <p className="mt-8 max-w-[52ch] text-lead leading-[1.45] text-muted">
-            TVC is an independent software studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
-            Figma frame to production.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href={mail("New project")} className={`${button} rounded-full btn-glow font-medium`}>
-              Start a project
-            </a>
-            <a href="#work" className={`${button} rounded-full glass font-medium hover:bg-surface`}>
-              See work
-            </a>
+        <section><div className={`${frame} grid items-center gap-12 pt-16 pb-24 md:grid-cols-12 md:pt-28 md:pb-36`}>
+          <div className="md:col-span-7">
+            <h1 className="max-w-[15ch] text-[clamp(3rem,3rem+5.5vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
+              We design and build software for founders, and ship every week.
+            </h1>
+            <p className="mt-8 max-w-[52ch] text-lead leading-[1.45] text-muted">
+              TVC is an independent software studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
+              Figma frame to production.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href={mail("New project")} className={`${button} rounded-full btn-glow font-medium`}>
+                Start a project
+              </a>
+              <a href="#work" className={`${button} rounded-full glass font-medium hover:bg-surface`}>
+                See work
+              </a>
+            </div>
+            <p className="mt-6 text-small text-faint">Names withheld under NDA; references on request.</p>
           </div>
+          <ul aria-label="Scenes from Brightwater, made with Reelfarm" className="grid grid-cols-2 gap-3 md:col-span-5">
+            {HERO_SCENES.map((s) => (
+              <li key={s.key}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/studio/bw-${s.key}.jpg`} alt={s.alt} width={512} height={512} className="aspect-square w-full rounded-[var(--radius-card)] border border-[var(--glass-line)] bg-surface object-cover" />
+              </li>
+            ))}
+          </ul>
         </div></section>
 
         {/* Services: four short statements in a grid instead of four full screens */}
         <section id="services" className={`${frame} scroll-mt-6 pt-28`}>
           <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">For founders</h2>
           <ul className="mt-12 grid gap-3 md:grid-cols-2">
-            {serviceFields.map((f, i) => (
-              <li key={f.id} className={`rounded-[var(--radius-card)] p-8 md:p-10 ${i === 0 ? "tile-accent" : "glass"}`}>
+            {serviceFields.map((f) => (
+              <li key={f.id} className={`rounded-[var(--radius-card)] p-8 md:p-10 glass`}>
                 <h3 className="text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{f.phrase}</h3>
-                <p className={`mt-5 max-w-[48ch] ${i === 0 ? "text-ink/80" : "text-muted"}`}>{f.detail}</p>
+                <p className="mt-5 max-w-[48ch] text-muted">{f.detail}</p>
               </li>
             ))}
           </ul>
@@ -67,7 +85,7 @@ export default function Home() {
 
         {/* In-house product: Reelfarm, with Brightwater as what it makes */}
         <section id="reelfarm" className={`${frame} scroll-mt-6 pt-28`}>
-          <div className="tile-accent grid gap-10 rounded-[var(--radius-card)] p-8 md:grid-cols-12 md:p-14 [&>*]:min-w-0">
+          <div className="glass grid gap-10 rounded-[var(--radius-card)] p-8 md:grid-cols-12 md:p-14 [&>*]:min-w-0">
             <div className="md:col-span-5">
               <p className="text-small text-accent-text">Our own product</p>
               <h2 className="mt-3 text-head leading-[1] font-semibold tracking-[-0.035em]">Reelfarm, our AI video studio</h2>
@@ -129,8 +147,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-12 text-muted">Names withheld under NDA; references on request.</p>
-          <OwnApps />
+                    <OwnApps />
         </section>
 
         {/* Process: the weekly loop as one bar, each stage as long as it really takes */}
