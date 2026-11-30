@@ -61,9 +61,9 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
                 Quick install
               </a>
             )}
-            {app.web.url && (
-              <a href={app.web.url} {...ext} className={textLink}>
-                Open the web app
+            {urls.subdomain && (
+              <a href={urls.subdomain} {...ext} className={textLink}>
+                Open web app
               </a>
             )}
           </div>
