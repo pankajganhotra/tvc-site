@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AppIcon } from "@/components/app-icon";
+import { PolicyToc } from "@/components/policy-toc";
 import { textLink } from "@/components/site-chrome";
-import { appUrls, getApp, getApps, getShared, hasIcon, isTesting, testPagePath } from "@/lib/registry";
+import { appUrls, getApp, getApps, getShared, isTesting, testPagePath } from "@/lib/registry";
 import type { App } from "@/lib/schema";
 
 export const appStaticParams = () => getApps().map((a) => ({ slug: a.slug }));
@@ -13,9 +15,8 @@ export async function loadApp(params: Promise<{ slug: string }>): Promise<App> {
 }
 
 /**
- * Long-form pages for one app (privacy, terms, support, deletion, testing): the reading column on the
- * left, and on the right the app itself (its icon at size) with its other pages, so the reader always
- * knows whose document this is and where the rest lives.
+ * Long-form pages for one app (privacy, terms, support, deletion, testing): a single 68ch reading column with a
+ * sticky table of contents (details on mobile), the app's icon in the header and its other pages below.
  */
 export function PolicyShell({
   app,
@@ -38,51 +39,37 @@ export function PolicyShell({
   ];
 
   return (
-    <article className="grid gap-14 md:grid-cols-12">
-      <div className="md:col-span-7">
-        <h1 className="rise font-display text-head leading-[1.02] font-light tracking-[-0.04em]" data-step={0}>
-          {title}
-        </h1>
-        <p className="rise mt-4 text-small text-muted" data-step={1}>
-          {app.name} by {developer.displayName}. Effective {policy.effectiveDate}.
-        </p>
-        <div className="policy rise mt-10 max-w-[68ch]" data-step={2}>
+    <article className="policy-layout lg:grid lg:grid-cols-[14rem_minmax(0,68ch)] lg:gap-16">
+      <div className="lg:sticky lg:top-8 lg:self-start lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
+        <PolicyToc />
+      </div>
+      <div className="min-w-0">
+        <header className="rise flex items-start gap-4" data-step={0}>
+          <AppIcon app={app} size={40} />
+          <div>
+            <h1 className="font-display text-head leading-[1.0] font-semibold tracking-[-0.035em]">{title}</h1>
+            <p className="mt-3 text-small text-muted">
+              {app.name} by {developer.displayName}. Last updated{" "}
+              <time dateTime={policy.effectiveDate}>{policy.effectiveDate}</time>.
+            </p>
+          </div>
+        </header>
+        <div className="policy rise mt-10" data-policy-body data-step={1}>
           {children}
         </div>
+        <nav aria-label={`${app.name} pages`} className="mt-16 border-t border-[var(--glass-line)] pt-8">
+          <p className="mb-3 text-small text-faint">More from {app.name}</p>
+          <ul className="flex flex-col gap-1">
+            {pages.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className={`${textLink} inline-block py-2`}>
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      <aside className="rise md:col-span-4 md:col-start-9" data-step={1}>
-        <div className="md:sticky md:top-8">
-          <Link href={urls.page} className="group block">
-            {hasIcon(app.slug) ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={`/app-icons/${app.slug}.png`}
-                alt={`${app.name} app icon`}
-                width={512}
-                height={512}
-                className="aspect-square w-full max-w-[22rem] bg-surface object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            ) : (
-              <div aria-hidden className="flex aspect-square w-full max-w-[22rem] items-center justify-center bg-surface font-display text-display font-light text-muted">
-                {app.name.slice(0, 2)}
-              </div>
-            )}
-            <p className="mt-6 text-lead">{app.name}</p>
-          </Link>
-          <p className="mt-1 max-w-[32ch] text-muted">{app.tagline}</p>
-          <nav aria-label={`${app.name} pages`} className="mt-8">
-            <ul className="flex flex-col gap-3">
-              {pages.map((p) => (
-                <li key={p.href}>
-                  <Link href={p.href} className={textLink}>
-                    {p.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </aside>
     </article>
   );
 }
