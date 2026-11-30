@@ -121,7 +121,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       {/* The latest release, straight from the registry */}
       {last && (
-        <section className="glass mt-[var(--section-gap)] rounded-3xl p-[var(--margin)] md:p-12">
+        <section className="glass mt-[var(--section-gap)] rounded-[var(--radius-card)] p-[var(--margin)] md:p-12">
           <h2 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]">Latest release</h2>
           <dl className="rise mt-10 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
             <div>

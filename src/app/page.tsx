@@ -61,7 +61,7 @@ export default function Home() {
           <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">For founders</h2>
           <ul className="mt-12 grid gap-3 md:grid-cols-2">
             {serviceFields.map((f, i) => (
-              <li key={f.id} className={`rounded-3xl p-8 md:p-10 ${i === 0 ? "tile-accent" : "glass"}`}>
+              <li key={f.id} className={`rounded-[var(--radius-card)] p-8 md:p-10 ${i === 0 ? "tile-accent" : "glass"}`}>
                 <h3 className="text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{f.phrase}</h3>
                 <p className={`mt-5 max-w-[48ch] ${i === 0 ? "text-ink/80" : "text-muted"}`}>{f.detail}</p>
               </li>
@@ -71,7 +71,7 @@ export default function Home() {
 
         {/* In-house product: Reelfarm, with Brightwater as what it makes */}
         <section id="reelfarm" className={`${frame} scroll-mt-6 pt-28`}>
-          <div className="tile-accent grid gap-10 rounded-[2rem] p-8 md:grid-cols-12 md:p-14 [&>*]:min-w-0">
+          <div className="tile-accent grid gap-10 rounded-[var(--radius-card)] p-8 md:grid-cols-12 md:p-14 [&>*]:min-w-0">
             <div className="md:col-span-5">
               <p className="text-small text-accent-text">Our own product</p>
               <h2 className="mt-3 text-head leading-[1] font-semibold tracking-[-0.035em]">Reelfarm, our AI video studio</h2>
@@ -109,7 +109,7 @@ export default function Home() {
           <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">Client work</h2>
           <dl className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
             {proof.map((p) => (
-              <div key={p.label} className="flex flex-col-reverse rounded-3xl glass p-6">
+              <div key={p.label} className="flex flex-col-reverse rounded-[var(--radius-card)] glass p-6">
                 <dt className="mt-3 text-small text-muted">{p.label}</dt>
                 <dd className="text-[clamp(2.25rem,1.5rem+2.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] tabular-nums">{p.value}</dd>
               </div>
@@ -117,7 +117,7 @@ export default function Home() {
           </dl>
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {work.map((w) => (
-              <li key={w.id} className="glass flex flex-col rounded-3xl p-8">
+              <li key={w.id} className="glass flex flex-col rounded-[var(--radius-card)] p-8">
                 <p className="text-small text-accent-text">
                   {w.sector}, {w.years}
                 </p>
@@ -144,7 +144,7 @@ export default function Home() {
             {processStages.map((s, i) => {
                             return (
                 <li key={s.title} className="flex min-w-0 flex-col md:min-w-[12rem]" style={{ flexGrow: s.weight, flexBasis: 0 }}>
-                  <div className={`rounded-3xl p-6 md:min-h-[11rem] ${i === 0 ? "tile-accent" : "glass"}`}>
+                  <div className={`rounded-[var(--radius-card)] p-6 md:min-h-[11rem] ${i === 0 ? "tile-accent" : "glass"}`}>
                     <p className="text-lead leading-[1.15] font-semibold">{s.duration}</p>
                     <p className={`mt-2 ${i === 0 ? "text-ink/80" : "text-muted"}`}>{s.detail}</p>
                   </div>
@@ -168,7 +168,7 @@ export default function Home() {
             </div>
             <div className="grid gap-3 md:col-span-8 lg:grid-cols-2 [&>*]:min-w-0">
               {groups.map((g) => (
-                <div key={g.name} className="rounded-3xl glass p-8">
+                <div key={g.name} className="rounded-[var(--radius-card)] glass p-8">
                   <h3 className="text-lead font-semibold">{g.name}</h3>
                   <ul className="mt-6 space-y-6">
                     {g.items.map((e) => (
@@ -191,7 +191,7 @@ export default function Home() {
 
         {/* The close */}
         <section id="contact" className={`${frame} pt-28`}>
-          <div className="aurora rounded-[2rem] glass px-6 py-16 md:px-14 md:py-24">
+          <div className="rounded-[var(--radius-card)] glass px-6 py-16 md:px-14 md:py-24">
             <h2 className="text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]">Ship yours with us.</h2>
             <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
               <p className="text-lead leading-[1.45] text-ink/80 md:col-span-6">

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Wordmark } from "@/components/wordmark";
 import { getShared } from "@/lib/registry";
 
-/** One frame for the whole site: equal outer margins, content up to 1440px. */
-export const frame = "mx-auto w-full max-w-[1440px] px-[var(--margin)]";
+/** One frame for the whole site: equal outer margins, content up to 1280px. */
+export const frame = "mx-auto w-full max-w-[var(--frame-max)] px-[var(--margin)]";
 
 /** The one button shape: square, flat, 48px tall. */
 export const button =
