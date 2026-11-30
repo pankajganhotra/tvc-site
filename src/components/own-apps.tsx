@@ -6,7 +6,7 @@ export function OwnApps() {
   const apps = getPlayApps();
   if (apps.length === 0) return null;
   return (
-    <div className="mt-20 border-t border-surface-2 pt-8">
+    <div className="mt-20 border-t border-[var(--glass-line)] pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h3 className="text-small font-semibold text-muted">Our own apps on Google Play</h3>
         <Link href="/apps" className="text-small text-muted hover:text-ink">
@@ -30,7 +30,7 @@ export function OwnApps() {
               {app.name}
             </>
           );
-          const cls = "flex min-h-12 items-center gap-3 bg-surface py-2 pr-5 pl-2 text-body transition-colors hover:bg-surface-2";
+          const cls = "flex min-h-12 items-center gap-3 py-2 pr-5 pl-2 text-small text-muted transition-colors hover:text-ink";
           return (
             <li key={app.slug}>
               {link.external ? (
