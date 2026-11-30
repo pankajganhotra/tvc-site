@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { STATUS_LABEL } from "@/components/app-icon";
-import { appUrls, getPlayApps, hasIcon, playLink } from "@/lib/registry";
+import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
+import { appUrls, getPlayApps, playLink } from "@/lib/registry";
 
 export const metadata: Metadata = {
   title: "Our apps",
@@ -10,44 +10,49 @@ export const metadata: Metadata = {
 
 export default function AppsPage() {
   const apps = getPlayApps();
-  const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-  const cta = "text-accent-text underline underline-offset-[6px] hover:text-ink";
+  const btn =
+    "relative z-10 inline-flex min-h-11 items-center rounded-full border border-line px-4 text-small text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";
   return (
     <>
       <h1 className="font-display text-display leading-[0.92] font-light tracking-[-0.05em]">Our apps</h1>
       <p className="mt-8 max-w-[44ch] text-lead leading-[1.45] text-muted">Our own Android apps on Google Play.</p>
-      <ul className="mt-12 grid gap-3 md:grid-cols-2">
+      <ul className="mt-12 grid gap-4 md:grid-cols-2">
         {apps.map((app) => {
           const link = playLink(app);
           return (
-            <li key={app.slug} className="flex items-start gap-5 bg-surface p-6">
-              {hasIcon(app.slug) ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`/app-icons/${app.slug}.png`} alt={`${app.name} app icon`} width={64} height={64} className="size-16 rounded-[14px]" />
-              ) : (
-                <span aria-hidden className="flex size-16 items-center justify-center rounded-[14px] bg-surface-2">
-                  {app.name.slice(0, 2)}
-                </span>
-              )}
-              <div className="min-w-0">
-                <h2 className="text-lead leading-[1.15] font-semibold">{app.name}</h2>
-                <p className="mt-1 text-small text-muted">{STATUS_LABEL[app.status]}</p>
-                {app.tagline && <p className="mt-2 text-muted">{app.tagline}</p>}
-                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  {link &&
-                    (link.external ? (
-                      <a href={link.href} {...ext} className={cta}>
+            <li
+              key={app.slug}
+              className="relative flex items-start gap-5 rounded-card border border-line bg-surface p-6 transition-colors focus-within:bg-surface-2 hover:bg-surface-2 sm:p-8 md:last:odd:col-span-2"
+            >
+              <AppIcon app={app} size={56} />
+              <div className="min-w-0 flex-1">
+                <h2 className="text-title leading-[1.1] font-semibold tracking-[-0.03em]">
+                  <Link
+                    href={appUrls(app).page}
+                    className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-text"
+                  >
+                    {app.name}
+                    <span className="sr-only">: view app</span>
+                  </Link>
+                </h2>
+                <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-small text-muted">
+                  <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+                  {STATUS_LABEL[app.status]}
+                </p>
+                {app.tagline && <p className="mt-3 line-clamp-1 text-muted">{app.tagline}</p>}
+                {link && (
+                  <p className="mt-4">
+                    {link.external ? (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className={btn}>
                         Get it on Google Play
                       </a>
                     ) : (
-                      <Link href={link.href} className={cta}>
+                      <Link href={link.href} className={btn}>
                         Join the test
                       </Link>
-                    ))}
-                  <Link href={appUrls(app).page} className="text-muted hover:text-ink">
-                    About the app
-                  </Link>
-                </p>
+                    )}
+                  </p>
+                )}
               </div>
             </li>
           );
