@@ -22,17 +22,16 @@ export default function AppsPage() {
           return (
             <li
               key={app.slug}
-              className="relative flex items-start gap-5 rounded-card border border-line bg-surface p-6 transition-colors focus-within:bg-surface-2 hover:bg-surface-2 sm:p-8 md:last:odd:col-span-2"
+              className="relative flex items-start gap-5 rounded-[20px] border border-line bg-surface p-6 transition-colors focus-within:bg-surface-2 hover:bg-surface-2 sm:p-8 md:last:odd:col-span-2"
             >
               <AppIcon app={app} size={56} />
               <div className="min-w-0 flex-1">
                 <h2 className="text-title leading-[1.1] font-semibold tracking-[-0.03em]">
                   <Link
                     href={appUrls(app).page}
-                    className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-text"
+                    className="after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent-text"
                   >
                     {app.name}
-                    <span className="sr-only">: view app</span>
                   </Link>
                 </h2>
                 <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-small text-muted">
@@ -41,7 +40,10 @@ export default function AppsPage() {
                 </p>
                 {app.tagline && <p className="mt-3 line-clamp-1 text-muted">{app.tagline}</p>}
                 {link && (
-                  <p className="mt-4">
+                  <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <span aria-hidden className="text-small text-accent-text">
+                      View app →
+                    </span>
                     {link.external ? (
                       <a href={link.href} target="_blank" rel="noopener noreferrer" className={btn}>
                         Get it on Google Play
