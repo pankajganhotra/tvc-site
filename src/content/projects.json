@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "reelfarm-channels",
+    "name": "Reelfarm channels",
+    "tagline": "AI-made video channels, produced on a schedule.",
+    "status": "production",
+    "kind": "channel",
+    "featured": true,
+    "screenshots": ["/studio/kr-reel.jpg", "/studio/bw-lobby.jpg"],
+    "links": [],
+    "updatedAt": "2026-11-30",
+    "order": 1
+  },
+  {
+    "slug": "brightwater",
+    "name": "Brightwater",
+    "tagline": "An animated series made end to end with Reelfarm.",
+    "status": "development",
+    "kind": "series",
+    "featured": false,
+    "screenshots": ["/studio/bw-ballroom.jpg", "/studio/bw-rooftop.jpg", "/studio/bw-showroom.jpg"],
+    "links": [],
+    "updatedAt": "2026-11-30",
+    "order": 2
+  }
+]

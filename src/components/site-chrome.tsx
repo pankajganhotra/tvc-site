@@ -27,9 +27,21 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
             {l.label}
           </Link>
         ))}
-        <a href={mailto("New project")} className={`${button} btn-glow rounded-full px-5 text-small`}>
+        <Link href="/#contact" className={`${button} btn-glow rounded-full px-5 text-small`}>
           Start a project
-        </a>
+        </Link>
+        <details className="relative sm:hidden">
+          <summary className="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center rounded-full glass text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            Menu
+          </summary>
+          <ul className="absolute right-0 z-10 mt-2 w-56 rounded-[var(--radius-card)] bg-surface p-2 shadow-lg">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="flex min-h-12 items-center px-4 hover:text-accent-text">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </details>
       </nav>
     </header>
   );
@@ -48,8 +60,8 @@ export function SiteFooter() {
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-4 md:col-start-9 md:flex-col">
-          <li><Link href="/#work" className={textLink}>Work</Link></li>
-          <li><Link href="/apps" className={textLink}>Apps</Link></li>
+          <li><Link href="/#case-studies" className={textLink}>Case studies</Link></li>
+          <li><Link href="/work" className={textLink}>Our work</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
           <li><a href={`mailto:${developer.supportEmail}`} className={textLink}>{developer.supportEmail}</a></li>
         </ul>
