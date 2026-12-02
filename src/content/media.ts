@@ -21,6 +21,11 @@ export const appScreens: Record<string, Screen[]> = {
     { src: "/studio/kr-barricades.jpg", alt: "Kafila Run: the march walks up a three-lane street towards barricades", caption: "Three lanes" },
     { src: "/studio/kr-officer.jpg", alt: "Kafila Run: an officer with a shield blocks the march's lane", caption: "An officer ahead" },
   ],
+  platewise: [
+    { src: "/studio/pw-today.jpg", alt: "PlateWise Today screen: calories remaining in a ring, protein, carbs and fat bars, and the day's meals", caption: "Today at a glance" },
+    { src: "/studio/pw-log.jpg", alt: "PlateWise Log a meal screen: photo or description, with portions to adjust for each food it finds", caption: "Log a meal" },
+    { src: "/studio/pw-progress.jpg", alt: "PlateWise Progress screen: current weight, goal and a trend chart", caption: "Weight and goal" },
+  ],
   brickblocker: [
     { src: "/studio/bb-menu.jpg", alt: "Brick Blocker start screen with the play button over the brick wall", caption: "Start screen" },
     { src: "/studio/bb-play.jpg", alt: "Brick Blocker gameplay: rows of glossy bricks, the ball in flight and the paddle", caption: "A level in play" },
