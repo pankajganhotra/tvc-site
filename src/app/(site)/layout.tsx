@@ -10,8 +10,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <SiteHeader
         links={[
           { label: "Services", href: "/#services" },
-          { label: "Work", href: "/#work", wide: true },
-          { label: "Privacy", href: "/privacy" },
+          { label: "Our work", href: "/work" },
+          { label: "Contact", href: "/#contact", wide: true },
         ]}
       />
       <main className={`${frame} flex-1 pt-12 md:pt-20`}>{children}</main>
