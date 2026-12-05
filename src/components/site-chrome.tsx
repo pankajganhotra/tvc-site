@@ -19,9 +19,9 @@ export function mailto(subject: string) {
 /** Plain bar: wordmark, a few links, one action. */
 export function SiteHeader({ links }: { links: { label: string; href: string; wide?: boolean }[] }) {
   return (
-    <header className={`${frame} flex items-center justify-between py-6`}>
+    <header className={`${frame} relative flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-6`}>
       <Wordmark />
-      <nav aria-label="Main" className="flex items-center gap-6 text-small sm:gap-10">
+      <nav aria-label="Main" className="flex min-w-0 flex-wrap items-center justify-end gap-x-6 gap-y-3 text-small sm:gap-x-10">
         {links.map((l) => (
           <Link key={l.href} href={l.href} className={`${l.wide ? "hidden md:inline" : "hidden sm:inline"} transition-colors hover:text-accent-text`}>
             {l.label}
@@ -30,11 +30,11 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
         <Link href="/#contact" className={`${button} btn-glow rounded-full px-5 text-small`}>
           Start a project
         </Link>
-        <details className="relative sm:hidden">
+        <details className="sm:hidden">
           <summary className="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center rounded-full glass text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
             Menu
           </summary>
-          <ul className="absolute right-0 z-10 mt-2 w-56 rounded-[var(--radius-card)] bg-surface p-2 shadow-lg">
+          <ul className="absolute inset-x-[var(--margin)] z-10 mt-2 sm:inset-x-auto rounded-[var(--radius-card)] bg-surface p-2 shadow-lg">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="flex min-h-12 items-center px-4 hover:text-accent-text">{l.label}</Link>
@@ -52,7 +52,7 @@ export function SiteFooter() {
   const { developer } = getShared();
   return (
     <footer className="mt-[var(--section-gap)] border-t border-[var(--glass-line)] bg-[var(--glass)]">
-      <div className={`${frame} grid gap-8 py-16 md:grid-cols-12`}>
+      <div className={`${frame} grid gap-8 py-16 grid-cols-[minmax(0,1fr)] md:grid-cols-12`}>
         <div className="md:col-span-6">
           <Wordmark />
           <p className="mt-4 max-w-[40ch] text-muted">
@@ -63,7 +63,7 @@ export function SiteFooter() {
           <li><Link href="/#case-studies" className={textLink}>Case studies</Link></li>
           <li><Link href="/work" className={textLink}>Our work</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
-          <li><a href={`mailto:${developer.supportEmail}`} className={textLink}>{developer.supportEmail}</a></li>
+          <li><a href={`mailto:${developer.supportEmail}`} className={`${textLink} break-all`}>{developer.supportEmail}</a></li>
         </ul>
         <p className="text-small text-muted md:col-span-12">© {new Date().getFullYear()} {developer.displayName}</p>
       </div>
