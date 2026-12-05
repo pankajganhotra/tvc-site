@@ -61,7 +61,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               <span aria-hidden className="size-1.5 rounded-full bg-accent" />
               {STATUS_LABEL[app.status]}
             </p>
-            <h1 className="rise mt-6 font-display text-display leading-[0.92] font-light tracking-[-0.05em]">{app.name}</h1>
+            <h1 className="rise mt-6 break-words [overflow-wrap:anywhere] font-display text-display leading-[0.92] font-light tracking-[-0.05em]">{app.name}</h1>
             {app.tagline && <p className="rise mt-8 max-w-[34ch] text-lead leading-[1.45]">{app.tagline}</p>}
             {last && (
               <p className="mt-4 text-small text-muted">
