@@ -127,7 +127,7 @@ export default function Home() {
               <ol aria-label="How Reelfarm works" className="mt-8 flex flex-wrap items-center gap-2 text-small">
                 {["Script", "Storyboard", "Voice", "Render", "Publish"].map((step, i) => (
                   <li key={step} className="flex items-center gap-2">
-                    {i > 0 && <span aria-hidden className="text-faint">→</span>}
+                    {i > 0 && <span aria-hidden className="text-muted">→</span>}
                     <span className="glass rounded-full px-3 py-1">{step}</span>
                   </li>
                 ))}
