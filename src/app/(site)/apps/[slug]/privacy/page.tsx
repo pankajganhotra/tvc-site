@@ -23,7 +23,7 @@ export default async function PrivacyPage({ params }: PageProps<"/apps/[slug]/pr
       <p>
         This Privacy Policy explains how {developer.displayName} (&ldquo;{developer.shortName}&rdquo;,
         &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information when you use <strong>{app.name}</strong>{" "}
-        (the &ldquo;App&rdquo;, package <code>{app.packageName}</code>). By using the App you agree to this policy.
+        (the &ldquo;App&rdquo;, package <code className="break-all">{app.packageName}</code>). By using the App you agree to this policy.
       </p>
 
       <h2>Information we collect</h2>

@@ -52,7 +52,7 @@ export function SiteFooter() {
   const { developer } = getShared();
   return (
     <footer className="mt-[var(--section-gap)] border-t border-[var(--glass-line)] bg-[var(--glass)]">
-      <div className={`${frame} grid gap-8 py-16 md:grid-cols-12`}>
+      <div className={`${frame} grid gap-8 py-16 grid-cols-[minmax(0,1fr)] md:grid-cols-12`}>
         <div className="md:col-span-6">
           <Wordmark />
           <p className="mt-4 max-w-[40ch] text-muted">
@@ -63,7 +63,7 @@ export function SiteFooter() {
           <li><Link href="/#case-studies" className={textLink}>Case studies</Link></li>
           <li><Link href="/work" className={textLink}>Our work</Link></li>
           <li><Link href="/privacy" className={textLink}>Privacy</Link></li>
-          <li><a href={`mailto:${developer.supportEmail}`} className={textLink}>{developer.supportEmail}</a></li>
+          <li><a href={`mailto:${developer.supportEmail}`} className={`${textLink} break-all`}>{developer.supportEmail}</a></li>
         </ul>
         <p className="text-small text-muted md:col-span-12">© {new Date().getFullYear()} {developer.displayName}</p>
       </div>
