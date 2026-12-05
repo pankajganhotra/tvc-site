@@ -200,6 +200,7 @@ pre {
 
 /* Long-form policy text (privacy, terms, support, deletion). Hairline tables, 68ch measure from the shell. */
 .policy {
+  overflow-wrap: anywhere;
   font-size: 1.0625rem;
   line-height: 1.7;
 }
