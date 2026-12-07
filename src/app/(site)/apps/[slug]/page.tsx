@@ -53,7 +53,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
   return (
     <>
-      <section className={hasPhone ? "grid gap-12 md:grid-cols-12 md:items-center" : ""}>
+      <section className={hasPhone ? "grid grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-12 md:items-center" : ""}>
         <div className={`flex flex-col gap-8 ${hasPhone ? "md:col-span-7" : "md:flex-row md:items-center md:gap-12"}`}>
           {!hasPhone && <AppIcon app={app} size={160} />}
           <div>
@@ -61,7 +61,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               <span aria-hidden className="size-1.5 rounded-full bg-accent" />
               {STATUS_LABEL[app.status]}
             </p>
-            <h1 className="rise mt-6 font-display text-display leading-[0.92] font-light tracking-[-0.05em]">{app.name}</h1>
+            <h1 className="rise mt-6 break-words [overflow-wrap:anywhere] font-display text-display leading-[0.92] font-light tracking-[-0.05em]">{app.name}</h1>
             {app.tagline && <p className="rise mt-8 max-w-[34ch] text-lead leading-[1.45]">{app.tagline}</p>}
             {last && (
               <p className="mt-4 text-small text-muted">
@@ -139,7 +139,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           ) : (
             <>
               {intro && <p className="rise mt-10 max-w-[62ch] text-body">{intro}</p>}
-              <ul className="mt-12 grid gap-10 md:grid-cols-3">
+              <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-3">
                 {sections.map((sec) => (
                   <li key={sec.title} className="rise border-t border-line pt-6" data-step={1}>
                     <span aria-hidden className="mb-4 block size-2 bg-accent" />
@@ -181,7 +181,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
       {testing && (
         <section className="mt-16" aria-labelledby="join">
           <h2 id="join" className="text-lead font-medium">How to join the test</h2>
-          <ol className="mt-6 grid gap-6 md:grid-cols-3">
+          <ol className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-3">
             {[
               "Join the testers group with the Google account you use on Play.",
               "Open the test link and tap Become a tester.",
@@ -207,7 +207,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
             <li><Link className={`${textLink} inline-block py-2`} href={urls.deleteAccount}>Delete account</Link></li>
           )}
           <li><Link className={`${textLink} inline-block py-2`} href={urls.support}>Support</Link></li>
-          <li><a className={`${textLink} inline-block py-2`} href={`mailto:${supportEmail()}`}>{supportEmail()}</a></li>
+          <li><a className={`${textLink} inline-block break-all py-2`} href={`mailto:${supportEmail()}`}>{supportEmail()}</a></li>
         </ul>
       </section>
     </>
