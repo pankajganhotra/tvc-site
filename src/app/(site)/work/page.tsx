@@ -10,6 +10,36 @@ export const metadata: Metadata = {
   description: "Everything TVC is building, with live status.",
 };
 
+const PACKAGES = [
+  {
+    id: "launch",
+    name: "Launch",
+    for: "A credible site for a founder or local business",
+    price: "$900",
+    timeline: "5 working days",
+    bullets: ["Up to 5 pages, responsive, contact form", "Basic SEO and analytics", "Deployed on your domain", "2 rounds of revisions, 14 days of free fixes"],
+    pay: "50% upfront, 50% on delivery",
+  },
+  {
+    id: "build",
+    name: "Build",
+    for: "A small product that needs a web app or MVP",
+    price: "$3,200",
+    timeline: "3 to 4 weeks",
+    bullets: ["Marketing site, login, 1 core feature, admin view", "Supabase or Firebase backend, deployed", "3 rounds of revisions per milestone", "30 days of free fixes"],
+    pay: "40% / 30% / 30% by milestone",
+  },
+  {
+    id: "ship",
+    name: "Ship",
+    for: "A founder who needs an Android app in Google Play",
+    price: "$4,800",
+    timeline: "4 to 6 weeks",
+    bullets: ["Flutter Android app, up to 5 screens, auth, 1 backend integration", "Play listing assets, internal and closed test release", "3 rounds of revisions", "30 days of free fixes"],
+    pay: "40% / 30% / 30% by milestone",
+  },
+];
+
 type Filter = StatusGroup | "all";
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
@@ -57,11 +87,29 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         </ul>
       )}
 
-      <section className="glass mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[var(--radius-card)] p-8 md:p-10">
+      <section id="packages" className="mt-16 scroll-mt-6">
         <h2 className="text-title font-semibold tracking-[-0.03em]">Want something like this built?</h2>
-        <a href="https://www.thevibecoder.co.in/#contact" className={`${button} btn-glow rounded-full font-medium`}>
-          Start a project
-        </a>
+        <p className="mt-3 max-w-[48ch] text-lead leading-[1.45] text-muted">Fixed price. Fixed timeline. You see working software every week.</p>
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          {PACKAGES.map((p) => (
+            <li key={p.id} className="glass flex min-w-0 flex-col rounded-[var(--radius-card)] p-8">
+              <h3 className="text-lead font-semibold">{p.name}</h3>
+              <p className="mt-1 text-small text-muted">{p.for}</p>
+              <p className="mt-6 text-[clamp(2.5rem,2.5rem+1vw,3.25rem)] leading-none font-semibold tracking-[-0.04em]">{p.price}</p>
+              <p className="mt-2 text-small text-accent-text">{p.timeline}</p>
+              <ul className="mt-6 flex-1 space-y-2 text-small text-muted">
+                {p.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <p className="mt-6 text-small text-faint">{p.pay}</p>
+              <Link href={`/?package=${p.id}#contact`} className={`${button} btn-glow mt-6 rounded-full font-medium`}>
+                Start a project
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-small text-faint">Prices in USD. Final quote after a 20-minute call. 50% to start.</p>
       </section>
     </>
   );
