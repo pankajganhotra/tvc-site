@@ -4,7 +4,7 @@
  * TVC design tokens.
  * :root holds the base tokens and the legacy names. The live site, the apps pages and the
  * console (admin) all sit inside .live (below), which sets the real palette: a midnight
- * ground, one cobalt accent, one typeface (Bricolage Grotesque).
+ * ground, one cobalt accent, Space Grotesk for display, Inter for text, JetBrains Mono for small labels.
  */
 :root {
   /* ground, surfaces, ink */
@@ -101,10 +101,10 @@
   --color-navy-text: var(--navy-text);
   --color-navy-muted: var(--navy-muted);
 
-  --font-sans: var(--font-newsreader), Georgia, serif;
-  --font-display: var(--font-newsreader), Georgia, serif;
-  /* Only for real code (<pre>, <code>): the system's own monospace. */
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  /* Mono: code, plus small index and label text (eyebrows, chips). */
+  --font-mono: var(--font-jbmono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-small: var(--step-small);
   --text-body: var(--step-body);
@@ -293,8 +293,8 @@ pre {
   --pill-pos-bg: #0f2a22;
   --pill-neg-bg: #2e1621;
 
-  /* type scale (Bricolage Grotesque): display / head / title / lead / body / small */
-  --step-display: clamp(3rem, 3rem + 5.5vw, 6.5rem);
+  /* type scale (Space Grotesk display, Inter body, JetBrains Mono labels): display / head / title / lead / body / small */
+  --step-display: clamp(2.75rem, 2.1rem + 4.6vw, 5.5rem);
   --step-head: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
   --step-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
@@ -318,7 +318,7 @@ pre {
   color-scheme: dark;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: var(--step-body);
 }
 .live :focus-visible {
@@ -400,7 +400,67 @@ html:has(.live) body {
     animation: none;
   }
 }
-.live .font-display,
+.live h1,
+.live h2,
+.live h3,
+.live .font-display {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
 .live .font-sans {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Mono label: eyebrows, indexes, chips. 12px floor, uppercase, wide tracking. */
+.mono {
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Section eyebrow: a short rule, the section number, the name ("01 — Services"). */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--faint);
+}
+.eyebrow b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Headline that fades from full ink to muted down its lines (hero only). */
+.fade-text {
+  background: linear-gradient(180deg, var(--ink) 25%, color-mix(in srgb, var(--ink) 48%, transparent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Joined cells: one rounded frame, hairlines between cells (no gaps, no per-cell boxes). */
+.cells {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: var(--glass-line);
+}
+.cells > * {
+  background: var(--bg);
+  min-width: 0;
+}
+.cells > *:hover {
+  background: var(--surface);
+}
+.cells > * {
+  transition: background-color 150ms var(--ease-out);
 }

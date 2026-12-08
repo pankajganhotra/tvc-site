@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { getShared } from "@/lib/registry";
 import "./globals.css";
 
-// The one typeface: a news serif with optical sizes, light and tight when huge, open at text size.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-});
-
-// The homepage's face: a grotesque with width and optical axes, loud when big, friendly at text size.
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["wdth", "opsz"] });
+// Display face: a geometric grotesque, tight when big. Body: Inter. Mono: small labels and indexes only.
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"] });
 
 const { developer } = getShared();
 // The site's own name: the studio's short name and its address. developer.displayName stays the legal/Play developer name.
@@ -29,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${bricolage.variable} h-full`}>
+    <html lang="en" className={`${grotesk.variable} ${inter.variable} ${mono.variable} h-full`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

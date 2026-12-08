@@ -22,6 +22,8 @@ export const projectFileSchema = z
       featured: z.boolean().default(false),
       screenshots: z.array(path0).max(3),
       icon: path0.optional(),
+      /** The product's own homepage; shown as a "Website" link only when set. */
+      url: z.url().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string(), external: z.boolean() })).default([]),
       updatedAt: z.iso.date(),
       order: z.number().default(100),
@@ -68,7 +70,10 @@ export function sortProjects(list: Project[]): Project[] {
 }
 
 export function getProjects(): Project[] {
-  const files = projectFileSchema.parse(projectsJson).map((p): Project => ({ ...p, detailHref: p.links[0]?.href ?? "/work" }));
+  const files = projectFileSchema.parse(projectsJson).map(({ url, ...p }): Project => {
+    const links = url ? [...p.links, { label: "Website", href: url, external: true }] : p.links;
+    return { ...p, links, detailHref: links[0]?.href ?? "/work" };
+  });
   const apps = getPublicApps().map((app): Project => {
     const play = playLink(app);
     const links = [
