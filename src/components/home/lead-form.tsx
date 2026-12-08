@@ -6,6 +6,12 @@ const TYPES = ["Mobile app", "Web product", "Audit / rescue", "Other"];
 const BUDGETS = ["Under $5k", "$5–15k", "$15k+", "Not sure"];
 const TIMELINES = ["As soon as possible", "Within 3 months", "Later this year", "Just exploring"];
 
+const PACKAGES: Record<string, string> = {
+  launch: "Launch package ($900)",
+  build: "Build package ($3,200)",
+  ship: "Ship package ($4,800)",
+};
+
 const field = "mt-2 min-h-12 w-full rounded-xl border border-[var(--glass-line)] bg-surface px-4 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";
 
 /** Lead form for v1: builds a mailto: from the fields (no paid form service). Engagement buttons dispatch `tvc:engagement`. */
@@ -16,6 +22,11 @@ export function LeadForm({ email }: { email: string }) {
   useEffect(() => {
     const on = (e: Event) => setEngagement((e as CustomEvent<string>).detail);
     window.addEventListener("tvc:engagement", on);
+    const pkg = PACKAGES[new URLSearchParams(window.location.search).get("package") ?? ""];
+    if (pkg) {
+      setEngagement(pkg);
+      setType(pkg.startsWith("Ship") ? TYPES[0] : TYPES[1]);
+    }
     return () => window.removeEventListener("tvc:engagement", on);
   }, []);
 
