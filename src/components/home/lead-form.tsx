@@ -24,8 +24,10 @@ export function LeadForm({ email }: { email: string }) {
     window.addEventListener("tvc:engagement", on);
     const pkg = PACKAGES[new URLSearchParams(window.location.search).get("package") ?? ""];
     if (pkg) {
-      setEngagement(pkg);
-      setType(pkg.startsWith("Ship") ? TYPES[0] : TYPES[1]);
+      queueMicrotask(() => {
+        setEngagement(pkg);
+        setType(pkg.startsWith("Ship") ? TYPES[0] : TYPES[1]);
+      });
     }
     return () => window.removeEventListener("tvc:engagement", on);
   }, []);
