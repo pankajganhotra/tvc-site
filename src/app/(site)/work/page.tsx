@@ -94,7 +94,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
           {PACKAGES.map((p) => (
             <li key={p.id} className="glass flex min-w-0 flex-col rounded-[var(--radius-card)] p-8">
               <h3 className="text-lead font-semibold">{p.name}</h3>
-              <p className="mt-1 text-small text-muted">{p.for}</p>
+              <p className="mt-1 text-small text-muted md:min-h-[2lh]">{p.for}</p>
               <p className="mt-6 text-[clamp(2.5rem,2.5rem+1vw,3.25rem)] leading-none font-semibold tracking-[-0.04em]">{p.price}</p>
               <p className="mt-2 text-small text-accent-text">{p.timeline}</p>
               <ul className="mt-6 flex-1 space-y-2 text-small text-muted">
