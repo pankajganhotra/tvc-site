@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
-import { button, textLink } from "@/components/site-chrome";
+import { SectionHead, button, chip, textLink } from "@/components/site-chrome";
 import { appMedia, appScreens } from "@/content/media";
 import { appUrls, getApp, getReleases, isTesting, playStoreUrl, supportEmail, testPagePath } from "@/lib/registry";
 import { appStaticParams, loadApp } from "./shared";
@@ -49,7 +49,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   // The phone frame shows the first real screenshot (or the app's clip); without one the icon sits beside the text.
   const heroShot = screens[0] ?? (media?.kind === "image" ? media : null);
   const hasPhone = Boolean(heroShot || media?.kind === "video");
-  const pill = "inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-small text-muted";
+  const pill = `${chip} inline-flex items-center gap-2 text-muted`;
 
   return (
     <>
@@ -61,7 +61,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               <span aria-hidden className="size-1.5 rounded-full bg-accent" />
               {STATUS_LABEL[app.status]}
             </p>
-            <h1 className="rise mt-6 break-words [overflow-wrap:anywhere] font-display text-display leading-[0.92] font-light tracking-[-0.05em]">{app.name}</h1>
+            <h1 className="rise mt-6 break-words [overflow-wrap:anywhere] font-display text-display leading-[0.98] font-semibold tracking-[-0.04em]">{app.name}</h1>
             {app.tagline && <p className="rise mt-8 max-w-[34ch] text-lead leading-[1.45]">{app.tagline}</p>}
             {last && (
               <p className="mt-4 text-small text-muted">
@@ -82,6 +82,11 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               {app.quickInstallUrl && (
                 <a href={app.quickInstallUrl} {...ext} className={textLink}>
                   Quick install
+                </a>
+              )}
+              {app.homepageUrl && (
+                <a href={app.homepageUrl} {...ext} className={textLink}>
+                  Product site
                 </a>
               )}
               {urls.subdomain && (
@@ -116,7 +121,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       {screens.length > 0 && (
         <section className="mt-[var(--section-gap)]" aria-labelledby="screens">
-          <h2 id="screens" className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]">On the phone</h2>
+          <SectionHead id="screens" n="01" label="Screens" title="On the phone" />
           <ul className="-mx-[var(--margin)] mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--margin)] pb-4">
             {screens.map((sc) => (
               <li key={sc.src} className="w-[12.5rem] shrink-0 snap-start md:w-[15rem]">
@@ -133,7 +138,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       {app.description && (
         <section className="mt-[var(--section-gap)]" aria-labelledby="about">
-          <h2 id="about" className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]">What {app.name} does</h2>
+          <SectionHead id="about" n="02" label="About" title={`What ${app.name} does`} />
           {plain ? (
             <p className="rise mt-10 max-w-[62ch] whitespace-pre-line text-body">{app.description}</p>
           ) : (
@@ -142,7 +147,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-3">
                 {sections.map((sec) => (
                   <li key={sec.title} className="rise border-t border-line pt-6" data-step={1}>
-                    <span aria-hidden className="mb-4 block size-2 bg-accent" />
+                    <span aria-hidden className="mono mb-4 block text-faint">0{sections.indexOf(sec) + 1}</span>
                     <h3 className="text-lead font-medium">{sec.title}</h3>
                     <ul className="mt-3 flex flex-col gap-2 text-muted">
                       {sec.items.map((it) => (
@@ -162,15 +167,15 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           <h2 id="release" className="sr-only">Release facts</h2>
           <dl className="rise grid grid-cols-2 gap-x-8 gap-y-6 border-y border-line py-8 md:grid-cols-3">
             <div>
-              <dt className="text-small text-muted">Track</dt>
+              <dt className="mono text-muted">Track</dt>
               <dd className="mt-1 text-lead">{TRACK[last.track] ?? last.track}</dd>
             </div>
             <div>
-              <dt className="text-small text-muted">Build</dt>
+              <dt className="mono text-muted">Build</dt>
               <dd className="mt-1 text-lead tabular-nums">{last.versionCode}</dd>
             </div>
             <div>
-              <dt className="text-small text-muted">Shipped</dt>
+              <dt className="mono text-muted">Shipped</dt>
               <dd className="mt-1 text-lead">{dateFmt.format(new Date(last.at))}</dd>
             </div>
           </dl>

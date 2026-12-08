@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SectionHead } from "@/components/site-chrome";
 import { ProjectIcon, StatusBadge } from "@/components/project-card";
 import { getProjects } from "@/lib/projects";
 
@@ -7,12 +8,9 @@ export function OurWorkStrip() {
   const tiles = getProjects().filter((p) => p.featured).slice(0, 4);
   if (tiles.length === 0) return null;
   return (
-    <section id="our-work" className="mx-auto w-full max-w-[var(--frame-max)] scroll-mt-6 px-[var(--margin)] pt-28">
+    <section id="our-work" className="mx-auto w-full max-w-[var(--frame-max)] scroll-mt-6 px-[var(--margin)] pt-[var(--section-gap)]">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">Products we have built and shipped.</h2>
-          <p className="mt-4 text-muted">Our own apps and channels, with live status.</p>
-        </div>
+        <SectionHead n="04" label="Our work" title="Products we have built and shipped." lede="Our own apps and channels, with live status." />
         <Link href="/work" className="text-accent-text underline underline-offset-[6px] hover:text-ink">See all projects</Link>
       </div>
       <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">

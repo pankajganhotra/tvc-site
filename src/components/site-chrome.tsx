@@ -12,6 +12,22 @@ export const button =
 export const textLink =
   "text-accent-text underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-ink";
 
+/** Section opener: mono eyebrow ("01 — Services"), the h2, optional lede. Rises in once. */
+export function SectionHead({ n, label, title, lede, id }: { n: string; label: string; title: string; lede?: string; id?: string }) {
+  return (
+    <div>
+      <p className="eyebrow mono rise">
+        <b>{n}</b> — {label}
+      </p>
+      <h2 id={id} className="rise mt-5 max-w-[22ch] text-head leading-[1] font-semibold tracking-[-0.04em]" data-step={1}>{title}</h2>
+      {lede && <p className="rise mt-5 max-w-[52ch] text-muted" data-step={2}>{lede}</p>}
+    </div>
+  );
+}
+
+/** Small mono chip: sector, years, stack. */
+export const chip = "mono rounded-full border border-[var(--glass-line)] px-3 py-1 text-ink/80";
+
 export function mailto(subject: string) {
   return `mailto:${getShared().developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
 }
@@ -21,14 +37,14 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
   return (
     <header className={`${frame} relative flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-6`}>
       <Wordmark />
-      <nav aria-label="Main" className="flex min-w-0 flex-wrap items-center justify-end gap-x-6 gap-y-3 text-small sm:gap-x-10">
+      <nav aria-label="Main" className="flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-3 text-small sm:gap-x-3">
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className={`${l.wide ? "hidden md:inline" : "hidden sm:inline"} transition-colors hover:text-accent-text`}>
+          <Link key={l.href} href={l.href} className={`${l.wide ? "hidden md:inline-flex" : "hidden sm:inline-flex"} min-h-10 items-center rounded-full px-4 transition-colors hover:bg-surface hover:text-ink`}>
             {l.label}
           </Link>
         ))}
         <Link href="/#contact" className={`${button} btn-glow rounded-full px-5 text-small`}>
-          Start a project
+          Start a project <span aria-hidden className="ml-2">→</span>
         </Link>
         <details className="sm:hidden">
           <summary className="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center rounded-full glass text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
