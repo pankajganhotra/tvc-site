@@ -91,7 +91,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
               )}
               {urls.subdomain && (
                 <a href={urls.subdomain} {...ext} className={textLink}>
-                  Open web app
+                  Website
                 </a>
               )}
             </div>
