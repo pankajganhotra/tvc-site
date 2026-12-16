@@ -47,7 +47,7 @@ export function SiteHeader({ links }: { links: { label: string; href: string; wi
           Start a project <span aria-hidden className="ml-2">→</span>
         </Link>
         <details className="sm:hidden">
-          <summary className="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center rounded-full glass text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <summary className="flex min-h-12 min-w-12 px-4 cursor-pointer list-none items-center justify-center rounded-full glass text-small [&::-webkit-details-marker]:hidden" aria-label="Menu">
             Menu
           </summary>
           <ul className="absolute inset-x-[var(--margin)] z-10 mt-2 sm:inset-x-auto rounded-[var(--radius-card)] bg-surface p-2 shadow-lg">

@@ -47,7 +47,7 @@ export default async function AdminAppPage({ params }: PageProps<"/admin/apps/[s
               <Pill tone={onPlay(app) ? "pos" : app.status === "suspended" ? "neg" : undefined}>{STATUS_LABEL[app.status]}</Pill>
             </div>
             <p className="mt-1 text-muted">
-              <span className="font-mono text-[13px]">{app.packageName}</span>
+              <span className="font-mono text-[16px]">{app.packageName}</span>
               {last ? ` · build ${last.versionCode} ${last.status} on ${TRACK_LABEL[last.track] ?? last.track}, ${day(last.at)}` : " · no release yet"}
             </p>
           </div>
@@ -69,11 +69,11 @@ export default async function AdminAppPage({ params }: PageProps<"/admin/apps/[s
             <div key={v.label} className={`p-5 ${i % 2 ? "border-l border-surface-2" : ""} ${i >= 2 ? "border-t border-surface-2 md:border-t-0 md:border-l" : ""}`}>
               <dt className="text-muted">{v.label}</dt>
               <dd className={`mt-1 text-[24px] leading-8 ${v.value ? toneClass(v.tone) : "text-faint"}`}>{v.value ?? "—"}</dd>
-              <dd className="text-[12px] text-faint">Target {v.target}</dd>
+              <dd className="text-[16px] text-faint">Target {v.target}</dd>
             </div>
           ))}
         </dl>
-        <p className="border-t border-surface-2 px-5 py-3 text-[12px] text-faint">
+        <p className="border-t border-surface-2 px-5 py-3 text-[16px] text-faint">
           {kpis ? `Pulled ${stamp(kpis.fetchedAt)}.` : "Never pulled."}
           {problem && <> Vitals didn&rsquo;t load: {problem.text}.{problem.link && <> <a href={problem.link} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">Turn it on</a></>}</>}
           {" "}Refresh with <code>./tvc kpi pull {s}</code>.
@@ -88,7 +88,7 @@ export default async function AdminAppPage({ params }: PageProps<"/admin/apps/[s
         >
           {releases.length ? (
             <table className="w-full">
-              <thead className="text-[12px] text-faint">
+              <thead className="text-[16px] text-faint">
                 <tr>
                   <th className="pb-2 text-left font-normal">Date</th>
                   <th className="pb-2 text-left font-normal">Track</th>
@@ -122,7 +122,7 @@ export default async function AdminAppPage({ params }: PageProps<"/admin/apps/[s
               ].map(([what, cmd], i) => (
                 <li key={cmd} className="grid gap-1 border-t border-surface-2 pt-3 sm:grid-cols-[200px_1fr] sm:gap-4">
                   <span>{i + 1}. {what}</span>
-                  <code className="text-[13px] text-muted">{cmd}</code>
+                  <code className="text-[16px] text-muted">{cmd}</code>
                 </li>
               ))}
             </ol>
@@ -166,7 +166,7 @@ export default async function AdminAppPage({ params }: PageProps<"/admin/apps/[s
       </div>
 
       <Card title="Commands" aside="Run from the repo root" className="mt-4">
-        <pre className="overflow-x-auto rounded-xl bg-surface-2 p-4 font-mono text-[13px] leading-6">{`./tvc keys gen ${s}                 # upload keystore + fingerprints
+        <pre className="overflow-x-auto rounded-xl bg-surface-2 p-4 font-mono text-[16px] leading-6">{`./tvc keys gen ${s}                 # upload keystore + fingerprints
 ./tvc play ${s} check               # verify service-account access
 ./tvc release ${s} --aab app.aab    # dry run to internal; add --commit
 ./tvc play ${s} promote --from internal --to alpha --commit

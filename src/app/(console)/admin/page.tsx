@@ -50,7 +50,7 @@ export default function AdminPage() {
       {/* Where each app is on Play: the furthest track in green, earlier tracks with their last build */}
       <Card title="On Google Play" aside={`${onPlay.length} of ${rows.length} on a track`} className="mt-6">
         <div role="table" aria-label="Apps by Play track">
-          <div role="row" className="hidden grid-cols-[minmax(200px,1.4fr)_repeat(5,1fr)] gap-4 pb-2 text-[12px] text-faint md:grid">
+          <div role="row" className="hidden grid-cols-[minmax(200px,1.4fr)_repeat(5,1fr)] gap-4 pb-2 text-[16px] text-faint md:grid">
             <span role="columnheader">App</span>
             {LADDER.map((l) => (
               <span role="columnheader" key={l.status}>{l.label}</span>
@@ -64,7 +64,7 @@ export default function AdminPage() {
                   <AppIcon app={app} size={32} />
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{app.name}</span>
-                    <span className="block truncate font-mono text-[12px] text-faint">{app.packageName}</span>
+                    <span className="block truncate font-mono text-[16px] text-faint">{app.packageName}</span>
                   </span>
                 </Link>
                 <span className="text-right md:hidden"><Pill tone={at >= 1 ? "pos" : undefined}>{STATUS_LABEL[app.status]}</Pill></span>
@@ -84,7 +84,7 @@ export default function AdminPage() {
                       ) : (
                         <span className="text-faint">—</span>
                       )}
-                      {r && <span className={`text-[12px] text-faint ${here ? "pl-4" : ""}`}>{day(r.at)}</span>}
+                      {r && <span className={`text-[16px] text-faint ${here ? "pl-4" : ""}`}>{day(r.at)}</span>}
                     </span>
                   );
                 })}
@@ -124,7 +124,7 @@ export default function AdminPage() {
           }
         >
           <table className="w-full">
-            <thead className="text-[12px] text-faint">
+            <thead className="text-[16px] text-faint">
               <tr>
                 <th className="pb-2 text-left font-normal">App</th>
                 <th className="pb-2 text-right font-normal">Rating</th>
