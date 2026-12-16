@@ -56,7 +56,7 @@ export function pullProblem(error: string) {
 
 export function Pill({ children, tone }: { children: React.ReactNode; tone?: "pos" | "neg" }) {
   const c = tone === "pos" ? "bg-pill-pos text-data" : tone === "neg" ? "bg-pill-neg text-bad" : "bg-surface-2 text-muted";
-  return <span className={`inline-flex h-5 flex-none items-center rounded-full px-2 text-[12px] font-medium whitespace-nowrap ${c}`}>{children}</span>;
+  return <span className={`inline-flex h-5 flex-none items-center rounded-full px-2 text-[16px] font-medium whitespace-nowrap ${c}`}>{children}</span>;
 }
 
 /** A card: a frosted glass panel on the midnight ground. */
@@ -81,7 +81,7 @@ export function Card({
         {aside && <div className="text-faint">{aside}</div>}
       </div>
       <div className="mt-4">{children}</div>
-      {footer && <div className="mt-auto pt-4 text-[13px] text-faint">{footer}</div>}
+      {footer && <div className="mt-auto pt-4 text-[16px] text-faint">{footer}</div>}
     </section>
   );
 }
@@ -91,7 +91,7 @@ export function Field({ k, v, mono }: { k: string; v: string; mono?: boolean }) 
   return (
     <div className="grid gap-1 py-2 sm:grid-cols-[160px_1fr] sm:gap-4">
       <dt className="text-muted">{k}</dt>
-      <dd className={`min-w-0 [overflow-wrap:anywhere] ${mono ? "font-mono text-[13px]" : ""} ${v ? "" : "text-faint"}`}>{v || "—"}</dd>
+      <dd className={`min-w-0 [overflow-wrap:anywhere] ${mono ? "font-mono text-[16px]" : ""} ${v ? "" : "text-faint"}`}>{v || "—"}</dd>
     </div>
   );
 }

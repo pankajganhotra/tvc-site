@@ -37,7 +37,7 @@
   --pill-neg-bg: #2c1a1b;
 
   /* type: five steps */
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-small: 1rem;
   --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
@@ -104,7 +104,7 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-grotesk), system-ui, sans-serif;
   /* Mono: code, plus small index and label text (eyebrows, chips). */
-  --font-mono: var(--font-jbmono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-small: var(--step-small);
   --text-body: var(--step-body);
@@ -299,7 +299,7 @@ pre {
   --step-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   --step-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-small: 1rem;
 
   /* spacing: 8px base */
   --space-1: 0.5rem;
@@ -412,11 +412,11 @@ html:has(.live) body {
 
 /* Mono label: eyebrows, indexes, chips. 12px floor, uppercase, wide tracking. */
 .mono {
-  font-family: var(--font-jbmono), ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
   line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 /* Section eyebrow: a short rule, the section number, the name ("01 — Services"). */

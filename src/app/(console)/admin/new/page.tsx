@@ -90,7 +90,7 @@ export default async function NewAppPage({ searchParams }: PageProps<"/admin/new
           <label className="block">
             <span className="font-medium">Name</span>
             <input name="name" required maxLength={30} pattern="[A-Z0-9][A-Za-z0-9]*( [A-Z0-9][A-Za-z0-9]*)*" title="Title Case, letters and digits only, e.g. Habit Tracker" placeholder="Habit Tracker" autoComplete="off" className={field} />
-            <span className="mt-1 block text-[13px] text-faint">Title Case. It becomes the Play title, and the repo name in kebab-case.</span>
+            <span className="mt-1 block text-[16px] text-faint">Title Case. It becomes the Play title, and the repo name in kebab-case.</span>
           </label>
           <label className="block">
             <span className="font-medium">Tagline</span>

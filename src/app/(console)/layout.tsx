@@ -10,7 +10,7 @@ export const metadata: Metadata = { robots: { index: false } };
 export default function ConsoleLayout({ children }: LayoutProps<"/">) {
   const { developer } = getShared();
   return (
-    <div className="live flex min-h-full flex-1 flex-col text-[15px] leading-[22px] [font-variant-numeric:tabular-nums]">
+    <div className="live flex min-h-full flex-1 flex-col text-[16px] leading-[22px] [font-variant-numeric:tabular-nums]">
       <header className="sticky top-0 z-10 border-b border-[var(--glass-line)] bg-bg/70 backdrop-blur-xl">
         <div className={`${column} flex h-12 items-center justify-between gap-6`}>
           <div className="flex items-center gap-3">
