@@ -103,6 +103,18 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <p className="mt-4 text-small text-faint">Template demo, not a real shop. No payments are taken.</p>
             </div>
           </li>
+          <li className="glass flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/templates/food-ordering-desktop.webp" width={1200} height={750} alt="Home of the food ordering template: a physics burger counter with ingredients to throw and stack on a plate" loading="lazy" className="h-auto w-full" />
+            <div className="flex flex-1 flex-col p-8">
+              <h3 className="text-lead font-semibold">Food ordering</h3>
+              <p className="mt-2 text-small text-muted">Ingredients are soft, weighty objects: throw them, stack them, and the tower that stands is the order, with the price following. Menu with filters, checkout, a live order tracker, a kitchen board and a menu editor. Works end to end in the demo, and rebrands from one config file.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="https://tvc-tpl-food.vercel.app" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
+              </div>
+              <p className="mt-4 text-small text-faint">Template demo, not a real restaurant. No payments are taken.</p>
+            </div>
+          </li>
         </ul>
       </section>
 
