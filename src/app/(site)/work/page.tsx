@@ -98,7 +98,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <h3 className="text-lead font-semibold">E-commerce store</h3>
               <p className="mt-2 text-small text-muted">A 3D exploded-view hero where the product assembles from points of light, plus catalogue, configurator, checkout, order tracking and an admin with orders, stock and sales. Works end to end in the demo, and rebrands from one config file.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href="https://tvc-tpl-ecommerce.vercel.app" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
+                <a href="https://store-template.thevibecoder.co.in" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
               </div>
               <p className="mt-4 text-small text-faint">Template demo, not a real shop. No payments are taken.</p>
             </div>
