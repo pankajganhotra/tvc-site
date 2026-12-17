@@ -40,6 +40,14 @@ const PACKAGES = [
   },
 ];
 
+const REELFARM_SHOTS = [
+  { src: "/reelfarm/dashboard.webp", title: "Dashboard", text: "What posts next, what is queued and what needs your approval, on one screen.", alt: "Reelfarm dashboard showing next post, queue size and episodes waiting for approval" },
+  { src: "/reelfarm/generate.webp", title: "Generate", text: "Describe a scene, pick your characters as references and get an image or a full reel.", alt: "Reelfarm Studio with a prompt box, character references and aspect ratio choices" },
+  { src: "/reelfarm/library.webp", title: "Library", text: "Every video you have made, searchable, in folders, ready to post or reuse.", alt: "Reelfarm library grid of captioned vertical videos with search and folders" },
+  { src: "/reelfarm/calendar.webp", title: "Scheduler", text: "A month view of what goes out when, across every connected channel.", alt: "Reelfarm calendar with scheduled posts on each day of the month" },
+  { src: "/reelfarm/clips.webp", title: "Clips", text: "Finds the best moments in long videos and cuts them into captioned 9:16 clips.", alt: "Reelfarm clips page listing source videos with detected moments" },
+];
+
 type Filter = StatusGroup | "all";
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
@@ -86,6 +94,24 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
           ))}
         </ul>
       )}
+
+      <section id="reelfarm" className="mt-16 scroll-mt-6">
+        <h2 className="text-title font-semibold tracking-[-0.03em]">Reelfarm, inside the app</h2>
+        <p className="mt-3 max-w-[60ch] text-lead leading-[1.45] text-muted">Reelfarm is a web app for creators and small brands who want a steady stream of short videos without filming. Pick a niche or a story, and it writes the script, makes the video, adds captions and schedules it to Instagram Reels and YouTube Shorts. Screenshots below are from the live app.</p>
+        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          {REELFARM_SHOTS.map((s, i) => (
+            <li key={s.src} className={`glass flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)] ${i === 0 ? "md:col-span-2" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.src} width={1200} height={s.src.includes("library") ? 500 : 750} alt={s.alt} loading="lazy" className="h-auto w-full" />
+              <div className="p-6">
+                <h3 className="text-lead font-semibold">{s.title}</h3>
+                <p className="mt-1 text-muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a href="https://reelfarm.thevibecoder.co.in" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow mt-8 rounded-full font-medium`}>Open Reelfarm</a>
+      </section>
 
       <section id="templates" className="mt-16 scroll-mt-6">
         <h2 className="text-title font-semibold tracking-[-0.03em]">Templates you can launch with</h2>

@@ -1,15 +1,23 @@
 [
   {
-    "slug": "reelfarm-channels",
-    "name": "Reelfarm channels",
-    "tagline": "AI-made video channels, produced on a schedule.",
+    "slug": "reelfarm",
+    "name": "Reelfarm",
+    "tagline": "Web app that makes and schedules faceless short videos.",
     "status": "production",
-    "kind": "channel",
+    "kind": "tool",
     "featured": true,
-    "screenshots": ["/studio/kr-reel.jpg", "/studio/bw-lobby.jpg"],
-    "links": [],
-    "updatedAt": "2026-11-30",
-    "order": 1
+    "screenshots": [],
+    "links": [
+      {
+        "label": "Open Reelfarm",
+        "href": "https://reelfarm.thevibecoder.co.in",
+        "external": true
+      }
+    ],
+    "updatedAt": "2026-12-17",
+    "order": 1,
+    "category": "Web app",
+    "url": "https://reelfarm.thevibecoder.co.in"
   },
   {
     "slug": "brightwater",
@@ -18,7 +26,11 @@
     "status": "development",
     "kind": "series",
     "featured": false,
-    "screenshots": ["/studio/bw-ballroom.jpg", "/studio/bw-rooftop.jpg", "/studio/bw-showroom.jpg"],
+    "screenshots": [
+      "/studio/bw-ballroom.jpg",
+      "/studio/bw-rooftop.jpg",
+      "/studio/bw-showroom.jpg"
+    ],
     "links": [],
     "updatedAt": "2026-11-30",
     "order": 2
