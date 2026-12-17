@@ -6,19 +6,15 @@ export const metadata: Metadata = { title: "Projects" };
 export const dynamic = "force-dynamic"; // reads the live snapshot; /admin is behind basic auth in src/proxy.ts
 
 async function load(): Promise<{ issues: Issue[]; syncedAt: string | null; stale?: boolean; error?: string }> {
-  const url = process.env.TRACKER_SUPABASE_URL;
-  const key = process.env.TRACKER_SUPABASE_KEY;
-  if (!url || !key) return { issues: [], syncedAt: null, error: "The tracker database is not connected on this site yet." };
-  const h = { apikey: key, Authorization: `Bearer ${key}` };
+  // Owner 2026-12-17: no database. The VM writes a snapshot every 15 min and serves it read-only behind a bearer token.
+  const url = process.env.TRACKER_URL;
+  const token = process.env.TRACKER_TOKEN;
+  if (!url || !token) return { issues: [], syncedAt: null, error: "The tracker feed is not connected on this site yet." };
   try {
-    const [rows, meta] = await Promise.all([
-      fetch(`${url}/rest/v1/tvc_tracker_issue?select=*&order=issue_updated_at.desc&limit=1000`, { headers: h, cache: "no-store" }),
-      fetch(`${url}/rest/v1/tvc_tracker_meta?select=synced_at&id=eq.1`, { headers: h, cache: "no-store" }),
-    ]);
-    if (!rows.ok) throw new Error(String(rows.status));
-    const m = meta.ok ? ((await meta.json()) as { synced_at: string }[]) : [];
-    const syncedAt = m[0]?.synced_at ?? null;
-    return { issues: (await rows.json()) as Issue[], syncedAt, stale: !syncedAt || Date.now() - new Date(syncedAt).getTime() > 45 * 6e4 };
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    if (!res.ok) throw new Error(String(res.status));
+    const { issues, syncedAt } = (await res.json()) as { issues: Issue[]; syncedAt: string | null };
+    return { issues, syncedAt, stale: !syncedAt || Date.now() - new Date(syncedAt).getTime() > 45 * 6e4 };
   } catch {
     return { issues: [], syncedAt: null, error: "Couldn't read the tracker right now." };
   }
