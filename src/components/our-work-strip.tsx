@@ -10,13 +10,13 @@ export function OurWorkStrip() {
   return (
     <section id="our-work" className="mx-auto w-full max-w-[var(--frame-max)] scroll-mt-6 px-[var(--margin)] pt-[var(--section-gap)]">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHead n="04" label="Our work" title="Products we have built and shipped." lede="Our own apps and channels, with live status." />
+        <SectionHead n="04" label="Our work" title="Products we have built and shipped." lede="Our own products and apps, with live status." />
         <Link href="/work" className="text-accent-text underline underline-offset-[6px] hover:text-ink">See all projects</Link>
       </div>
       <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {tiles.map((p) => (
           <li key={p.slug} className="min-w-0">
-            <Link href={p.slug === "reelfarm" ? "/work#reelfarm" : p.detailHref} className="glass flex h-full flex-col gap-3 rounded-[var(--radius-card)] p-4 transition-colors hover:border-accent-text/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
+            <Link href={p.detailHref} className="glass flex h-full flex-col gap-3 rounded-[var(--radius-card)] p-4 transition-colors hover:border-accent-text/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
               {p.screenshots[0] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.screenshots[0]} alt={`${p.name} screenshot`} width={180} height={320} loading="lazy" className="aspect-[9/16] w-full rounded-xl bg-surface-2 object-cover" />
