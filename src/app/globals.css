@@ -464,3 +464,8 @@ html:has(.live) body {
 .cells > * {
   transition: background-color 150ms var(--ease-out);
 }
+
+/* /work: the glow behind phone screens and app icons in a project preview */
+.stage-phones {
+  background: radial-gradient(120% 90% at 50% 115%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 65%), var(--surface-2);
+}

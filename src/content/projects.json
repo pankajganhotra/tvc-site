@@ -2,37 +2,64 @@
   {
     "slug": "reelfarm",
     "name": "Reelfarm",
-    "tagline": "Web app that makes and schedules faceless short videos.",
+    "tagline": "Makes faceless short videos and posts them for you, every day.",
     "status": "production",
-    "kind": "tool",
+    "group": "product",
+    "category": "Web app",
     "featured": true,
+    "cover": "/reelfarm/dashboard.webp",
     "screenshots": [],
-    "links": [
+    "url": "https://reelfarm.thevibecoder.co.in",
+    "cta": "Open Reelfarm",
+    "description": [
+      "Reelfarm is a web app for creators and small brands who want a steady stream of short videos without filming.",
+      "Pick a niche or a story. It writes the script, makes the video, adds captions and schedules it to Instagram Reels and YouTube Shorts."
+    ],
+    "gallery": [
       {
-        "label": "Open Reelfarm",
-        "href": "https://reelfarm.thevibecoder.co.in",
-        "external": true
+        "src": "/reelfarm/generate.webp",
+        "title": "Generate",
+        "text": "Describe a scene, pick your characters as references and get an image or a full reel.",
+        "alt": "Reelfarm Studio with a prompt box, character references and aspect ratio choices"
+      },
+      {
+        "src": "/reelfarm/library.webp",
+        "title": "Library",
+        "text": "Every video you have made, searchable, in folders, ready to post or reuse.",
+        "alt": "Reelfarm library grid of captioned vertical videos with search and folders"
+      },
+      {
+        "src": "/reelfarm/calendar.webp",
+        "title": "Scheduler",
+        "text": "A month view of what goes out when, across every connected channel.",
+        "alt": "Reelfarm calendar with scheduled posts on each day of the month"
+      },
+      {
+        "src": "/reelfarm/clips.webp",
+        "title": "Clips",
+        "text": "Finds the best moments in long videos and cuts them into captioned 9:16 clips.",
+        "alt": "Reelfarm clips page listing source videos with detected moments"
       }
     ],
     "updatedAt": "2026-12-17",
-    "order": 1,
-    "category": "Web app",
-    "url": "https://reelfarm.thevibecoder.co.in"
+    "order": 1
   },
   {
-    "slug": "brightwater",
-    "name": "Brightwater",
-    "tagline": "An animated series made end to end with Reelfarm.",
-    "status": "development",
-    "kind": "series",
+    "slug": "lifafa-invites",
+    "name": "Lifafa Invites",
+    "tagline": "Wedding invite, RSVP and shagun in one WhatsApp link.",
+    "status": "open",
+    "group": "product",
+    "category": "Web app",
     "featured": false,
-    "screenshots": [
-      "/studio/bw-ballroom.jpg",
-      "/studio/bw-rooftop.jpg",
-      "/studio/bw-showroom.jpg"
+    "cover": "/projects/lifafa-invites.webp",
+    "screenshots": [],
+    "url": "https://shagun-lifafa.thevibecoder.co.in",
+    "cta": "Open Lifafa Invites",
+    "description": [
+      "Send one link on WhatsApp. Guests see your invite, tell you if they are coming, and can send shagun by UPI straight to you."
     ],
-    "links": [],
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-17",
     "order": 2
   },
   {
@@ -40,79 +67,155 @@
     "name": "Invoice Generator",
     "tagline": "Free invoices as a clean PDF, in your browser. No signup.",
     "status": "production",
-    "kind": "tool",
+    "group": "product",
     "category": "Web tool",
     "featured": false,
-    "screenshots": [
-      "/projects/invoice-generator.webp"
-    ],
-    "links": [],
+    "cover": "/projects/invoice-generator.webp",
+    "screenshots": [],
     "url": "https://invoice.thevibecoder.co.in",
+    "cta": "Make an invoice",
+    "description": [
+      "Fill in who it is from and who it is for, add the lines, and download a PDF. Nothing is uploaded: it all happens in your browser."
+    ],
     "updatedAt": "2026-12-17",
-    "order": 10
+    "order": 3
   },
   {
     "slug": "throwback-collage",
     "name": "Throwback Collage",
-    "tagline": "Make a retro photo collage in your browser. Photos never leave your phone.",
+    "tagline": "Make a retro photo collage in your browser. Photos stay on your phone.",
     "status": "production",
-    "kind": "tool",
+    "group": "product",
     "category": "Web tool",
     "featured": false,
-    "screenshots": [
-      "/projects/throwback-collage.webp"
-    ],
-    "links": [],
+    "cover": "/projects/throwback-collage.webp",
+    "screenshots": [],
     "url": "https://share.thevibecoder.co.in",
-    "updatedAt": "2026-12-17",
-    "order": 11
-  },
-  {
-    "slug": "lifafa-invites",
-    "name": "Lifafa Invites",
-    "tagline": "Wedding invite, RSVP and shagun in one WhatsApp link.",
-    "status": "open",
-    "kind": "tool",
-    "category": "Web app",
-    "featured": false,
-    "screenshots": [
-      "/projects/lifafa-invites.webp"
+    "cta": "Make a collage",
+    "description": [
+      "Pick up to nine photos, choose a year and a layout, and get a retro collage to share. No login, no watermark, and your photos never leave your device."
     ],
-    "links": [],
-    "url": "https://shagun-lifafa.thevibecoder.co.in",
     "updatedAt": "2026-12-17",
-    "order": 12
+    "order": 4
   },
   {
     "slug": "live-pill",
     "name": "Live Pill",
-    "tagline": "Live notch widgets for Android: scores, UPI, train status.",
+    "tagline": "Live notch widgets for Android: scores, UPI and train status.",
     "status": "development",
-    "kind": "tool",
+    "group": "app",
     "category": "Android",
     "featured": false,
-    "screenshots": [
-      "/projects/live-pill.webp"
-    ],
-    "links": [],
+    "cover": "/projects/live-pill.webp",
+    "screenshots": [],
     "url": "https://pill.thevibecoder.co.in",
+    "cta": "Join the waitlist",
+    "description": [
+      "A small live pill around your phone's camera cut-out that shows cricket scores, UPI payments, train status and festival themes.",
+      "Free with four themes. Pro is a one-time ₹199, with no subscription and no ads."
+    ],
     "updatedAt": "2026-12-17",
-    "order": 13
+    "order": 60
+  },
+  {
+    "slug": "ecommerce-template",
+    "name": "E-commerce store",
+    "tagline": "A store whose product assembles from points of light, with checkout and admin.",
+    "status": "production",
+    "group": "template",
+    "category": "Template",
+    "featured": false,
+    "cover": "/templates/ecommerce-desktop.webp",
+    "screenshots": [],
+    "url": "https://store-template.thevibecoder.co.in",
+    "cta": "Open the live demo",
+    "description": [
+      "A 3D exploded-view hero where the product assembles from points of light, plus catalogue, configurator, checkout, order tracking and an admin with orders, stock and sales.",
+      "Works end to end in the demo, and rebrands from one config file."
+    ],
+    "note": "Template demo, not a real shop. No payments are taken.",
+    "updatedAt": "2026-12-13",
+    "order": 1,
+    "icon": "/projects/icons/ecommerce-template.svg"
+  },
+  {
+    "slug": "food-ordering-template",
+    "name": "Food ordering",
+    "tagline": "Throw and stack the ingredients: the tower that stands is the order.",
+    "status": "production",
+    "group": "template",
+    "category": "Template",
+    "featured": false,
+    "cover": "/templates/food-ordering-desktop.webp",
+    "screenshots": [],
+    "url": "https://tvc-tpl-food.vercel.app",
+    "cta": "Open the live demo",
+    "description": [
+      "Ingredients are soft, weighty objects: throw them, stack them, and the price follows the tower. Menu with filters, checkout, a live order tracker, a kitchen board and a menu editor.",
+      "Works end to end in the demo, and rebrands from one config file."
+    ],
+    "note": "Template demo, not a real restaurant. No payments are taken.",
+    "updatedAt": "2026-12-16",
+    "order": 2,
+    "icon": "/projects/icons/food-ordering-template.svg"
+  },
+  {
+    "slug": "real-estate-template",
+    "name": "Real estate",
+    "tagline": "Fly from the skyline into the building and pick your floor.",
+    "status": "production",
+    "group": "template",
+    "category": "Template",
+    "featured": false,
+    "cover": "/templates/real-estate-desktop.webp",
+    "screenshots": [],
+    "url": "https://tvc-tpl-realestate.vercel.app",
+    "cta": "Open the live demo",
+    "description": [
+      "One continuous flight from the skyline to the room you could live in. Drag the sun to see the light at any hour. Listings with filters, saved homes, visit booking and an agent view.",
+      "Rebrands from one config file."
+    ],
+    "note": "Template demo, not a real developer. No payments are taken.",
+    "updatedAt": "2026-12-16",
+    "order": 3,
+    "icon": "/projects/icons/real-estate-template.svg"
   },
   {
     "slug": "divine-leaf",
     "name": "Divine Leaf",
     "tagline": "Online store for an organic henna brand.",
     "status": "production",
-    "kind": "tool",
-    "category": "Website",
+    "group": "client",
+    "category": "Client website",
     "featured": false,
-    "screenshots": [
-      "/projects/divine-leaf.webp"
-    ],
-    "links": [],
+    "cover": "/projects/divine-leaf.webp",
+    "screenshots": [],
     "url": "https://www.divineleaf.in",
+    "cta": "Visit the site",
+    "description": [
+      "A store for Divine Leaf's organic henna, with product pages, a cart and how-to-use guides."
+    ],
     "updatedAt": "2026-12-17",
-    "order": 14
+    "order": 1
+  },
+  {
+    "slug": "perfect-homes",
+    "name": "Perfect Homes",
+    "tagline": "A new site for a Faridabad property advisor, with search and a 3D home.",
+    "status": "development",
+    "group": "client",
+    "category": "Client website",
+    "featured": false,
+    "cover": "/projects/perfect-homes.webp",
+    "screenshots": [],
+    "url": "https://perfecthomes.thevibecoder.co.in",
+    "cta": "See the new site",
+    "description": [
+      "A rebuild of Perfect Homes' website: property search by locality, type and budget, listing pages, locality guides and a WhatsApp line on every page.",
+      "Every page scores 100 for performance in Google's mobile Lighthouse test."
+    ],
+    "updatedAt": "2026-12-17",
+    "order": 2,
+    "icon": "/projects/icons/perfect-homes.png"
   }
 ]
