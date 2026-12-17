@@ -141,6 +141,18 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <p className="mt-4 text-small text-faint">Template demo, not a real restaurant. No payments are taken.</p>
             </div>
           </li>
+          <li className="glass flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/templates/real-estate-desktop.webp" width={1200} height={750} alt="Home of the real estate template: a tower you fly into, with a floor picker and available homes" loading="lazy" className="h-auto w-full" />
+            <div className="flex flex-1 flex-col p-8">
+              <h3 className="text-lead font-semibold">Real estate</h3>
+              <p className="mt-2 text-small text-muted">Fly from the skyline into the building and pick a floor. Drag the sun to see the light at any hour. Listings with filters, saved homes, visit booking and an agent view. Rebrands from one config file.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="https://tvc-tpl-realestate.vercel.app" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
+              </div>
+              <p className="mt-4 text-small text-faint">Template demo, not a real developer. No payments are taken.</p>
+            </div>
+          </li>
         </ul>
       </section>
 
