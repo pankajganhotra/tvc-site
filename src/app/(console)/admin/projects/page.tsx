@@ -73,8 +73,8 @@ export default async function ProjectsPage() {
               <>
                 <h3 className="mt-4 font-semibold">Moving</h3>
                 <ul>
-                  {g.moving.map((i) => <Line key={i.identifier} i={i} />)}
-                  {g.inReview.map((i) => <Line key={i.identifier} i={i} extra="Waiting for review" />)}
+                  {g.moving.map((i) => <Line key={i.identifier} i={i} extra={i.last_comment ?? undefined} />)}
+                  {g.inReview.map((i) => <Line key={i.identifier} i={i} extra={i.last_comment ?? "Waiting for review"} />)}
                 </ul>
               </>
             )}

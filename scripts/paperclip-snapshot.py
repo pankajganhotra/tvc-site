@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Snapshot Paperclip issues into Supabase for /admin/projects (TVC-58). Runs on the VM every 15 min.
 Reads the Paperclip API on 127.0.0.1 only; writes with the Supabase service role. No secrets are printed."""
-import json, re, sys, urllib.request, datetime
+import json, re, sys, urllib.request, urllib.parse, datetime
 T = "/home/user/.tvc/"
 rd = lambda n: open(T + n).read().strip()
 KEY, CID = rd("board-key"), rd("company-id")
@@ -48,6 +48,9 @@ for i in issues:
         "synced_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     })
 
+if not rows:
+    sys.exit("snapshot aborted: Paperclip returned no issues")
+
 def upsert(table, body, conflict):
     r = urllib.request.Request(f"{SB['url']}/rest/v1/{table}?on_conflict={conflict}", data=json.dumps(body).encode(), method="POST",
         headers={"apikey": SB["service_role"], "Authorization": "Bearer " + SB["service_role"], "Content-Type": "application/json",
@@ -55,5 +58,9 @@ def upsert(table, body, conflict):
     urllib.request.urlopen(r, timeout=30).read()
 
 upsert("tvc_tracker_issue", rows, "identifier")
+ids = ",".join('"%s"' % r["identifier"] for r in rows)
+d = urllib.request.Request(f"{SB['url']}/rest/v1/tvc_tracker_issue?identifier=not.in.({urllib.parse.quote(ids)})", method="DELETE",
+    headers={"apikey": SB["service_role"], "Authorization": "Bearer " + SB["service_role"]})
+urllib.request.urlopen(d, timeout=30).read()
 upsert("tvc_tracker_meta", [{"id": 1, "synced_at": rows[0]["synced_at"], "issue_count": len(rows)}], "id")
 print(f"snapshot ok: {len(rows)} issues")
