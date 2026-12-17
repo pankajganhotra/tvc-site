@@ -7,4 +7,4 @@ key.properties
 *service-account*.json
 
 # OpenPace Flutter app is not part of the site
-projects/
+/projects/
