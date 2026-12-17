@@ -21,6 +21,9 @@ export default function ConsoleLayout({ children }: LayoutProps<"/">) {
             <Link href="/admin" className="transition-colors hover:text-ink">
               Apps
             </Link>
+            <Link href="/admin/projects" className="transition-colors hover:text-ink">
+              Projects
+            </Link>
             <Link href="/" className="transition-colors hover:text-ink">
               Site
             </Link>
