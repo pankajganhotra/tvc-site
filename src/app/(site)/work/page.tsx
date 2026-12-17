@@ -40,6 +40,14 @@ const PACKAGES = [
   },
 ];
 
+const REELFARM_SHOTS = [
+  { src: "/reelfarm/dashboard.webp", title: "Dashboard", text: "What posts next, what is queued and what needs your approval, on one screen.", alt: "Reelfarm dashboard showing next post, queue size and episodes waiting for approval" },
+  { src: "/reelfarm/generate.webp", title: "Generate", text: "Describe a scene, pick your characters as references and get an image or a full reel.", alt: "Reelfarm Studio with a prompt box, character references and aspect ratio choices" },
+  { src: "/reelfarm/library.webp", title: "Library", text: "Every video you have made, searchable, in folders, ready to post or reuse.", alt: "Reelfarm library grid of captioned vertical videos with search and folders" },
+  { src: "/reelfarm/calendar.webp", title: "Scheduler", text: "A month view of what goes out when, across every connected channel.", alt: "Reelfarm calendar with scheduled posts on each day of the month" },
+  { src: "/reelfarm/clips.webp", title: "Clips", text: "Finds the best moments in long videos and cuts them into captioned 9:16 clips.", alt: "Reelfarm clips page listing source videos with detected moments" },
+];
+
 type Filter = StatusGroup | "all";
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
@@ -87,6 +95,24 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         </ul>
       )}
 
+      <section id="reelfarm" className="mt-16 scroll-mt-6">
+        <h2 className="text-title font-semibold tracking-[-0.03em]">Reelfarm, inside the app</h2>
+        <p className="mt-3 max-w-[60ch] text-lead leading-[1.45] text-muted">Reelfarm is a web app for creators and small brands who want a steady stream of short videos without filming. Pick a niche or a story, and it writes the script, makes the video, adds captions and schedules it to Instagram Reels and YouTube Shorts. Screenshots below are from the live app.</p>
+        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          {REELFARM_SHOTS.map((s, i) => (
+            <li key={s.src} className={`glass flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)] ${i === 0 ? "md:col-span-2" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.src} width={1200} height={s.src.includes("library") ? 500 : 750} alt={s.alt} loading="lazy" className="h-auto w-full" />
+              <div className="p-6">
+                <h3 className="text-lead font-semibold">{s.title}</h3>
+                <p className="mt-1 text-muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a href="https://reelfarm.thevibecoder.co.in" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow mt-8 rounded-full font-medium`}>Open Reelfarm</a>
+      </section>
+
       <section id="templates" className="mt-16 scroll-mt-6">
         <h2 className="text-title font-semibold tracking-[-0.03em]">Templates you can launch with</h2>
         <p className="mt-3 max-w-[48ch] text-lead leading-[1.45] text-muted">A working store, booking flow or dashboard you rebrand and ship, instead of starting from a blank page. All demos use fictional brands and sample data.</p>
@@ -101,6 +127,30 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                 <a href="https://store-template.thevibecoder.co.in" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
               </div>
               <p className="mt-4 text-small text-faint">Template demo, not a real shop. No payments are taken.</p>
+            </div>
+          </li>
+          <li className="glass flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/templates/food-ordering-desktop.webp" width={1200} height={750} alt="Home of the food ordering template: a physics burger counter with ingredients to throw and stack on a plate" loading="lazy" className="h-auto w-full" />
+            <div className="flex flex-1 flex-col p-8">
+              <h3 className="text-lead font-semibold">Food ordering</h3>
+              <p className="mt-2 text-small text-muted">Ingredients are soft, weighty objects: throw them, stack them, and the tower that stands is the order, with the price following. Menu with filters, checkout, a live order tracker, a kitchen board and a menu editor. Works end to end in the demo, and rebrands from one config file.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="https://tvc-tpl-food.vercel.app" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
+              </div>
+              <p className="mt-4 text-small text-faint">Template demo, not a real restaurant. No payments are taken.</p>
+            </div>
+          </li>
+          <li className="glass flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-card)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/templates/real-estate-desktop.webp" width={1200} height={750} alt="Home of the real estate template: a tower you fly into, with a floor picker and available homes" loading="lazy" className="h-auto w-full" />
+            <div className="flex flex-1 flex-col p-8">
+              <h3 className="text-lead font-semibold">Real estate</h3>
+              <p className="mt-2 text-small text-muted">Fly from the skyline into the building and pick a floor. Drag the sun to see the light at any hour. Listings with filters, saved homes, visit booking and an agent view. Rebrands from one config file.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="https://tvc-tpl-realestate.vercel.app" target="_blank" rel="noopener noreferrer" className={`${button} btn-glow rounded-full font-medium`}>Open the live demo</a>
+              </div>
+              <p className="mt-4 text-small text-faint">Template demo, not a real developer. No payments are taken.</p>
             </div>
           </li>
         </ul>

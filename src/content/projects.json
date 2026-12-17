@@ -1,15 +1,23 @@
 [
   {
-    "slug": "reelfarm-channels",
-    "name": "Reelfarm channels",
-    "tagline": "AI-made video channels, produced on a schedule.",
+    "slug": "reelfarm",
+    "name": "Reelfarm",
+    "tagline": "Web app that makes and schedules faceless short videos.",
     "status": "production",
-    "kind": "channel",
+    "kind": "tool",
     "featured": true,
-    "screenshots": ["/studio/kr-reel.jpg", "/studio/bw-lobby.jpg"],
-    "links": [],
-    "updatedAt": "2026-11-30",
-    "order": 1
+    "screenshots": [],
+    "links": [
+      {
+        "label": "Open Reelfarm",
+        "href": "https://reelfarm.thevibecoder.co.in",
+        "external": true
+      }
+    ],
+    "updatedAt": "2026-12-17",
+    "order": 1,
+    "category": "Web app",
+    "url": "https://reelfarm.thevibecoder.co.in"
   },
   {
     "slug": "brightwater",
@@ -18,9 +26,93 @@
     "status": "development",
     "kind": "series",
     "featured": false,
-    "screenshots": ["/studio/bw-ballroom.jpg", "/studio/bw-rooftop.jpg", "/studio/bw-showroom.jpg"],
+    "screenshots": [
+      "/studio/bw-ballroom.jpg",
+      "/studio/bw-rooftop.jpg",
+      "/studio/bw-showroom.jpg"
+    ],
     "links": [],
     "updatedAt": "2026-11-30",
     "order": 2
+  },
+  {
+    "slug": "invoice-generator",
+    "name": "Invoice Generator",
+    "tagline": "Free invoices as a clean PDF, in your browser. No signup.",
+    "status": "production",
+    "kind": "tool",
+    "category": "Web tool",
+    "featured": false,
+    "screenshots": [
+      "/projects/invoice-generator.webp"
+    ],
+    "links": [],
+    "url": "https://invoice.thevibecoder.co.in",
+    "updatedAt": "2026-12-17",
+    "order": 10
+  },
+  {
+    "slug": "throwback-collage",
+    "name": "Throwback Collage",
+    "tagline": "Make a retro photo collage in your browser. Photos never leave your phone.",
+    "status": "production",
+    "kind": "tool",
+    "category": "Web tool",
+    "featured": false,
+    "screenshots": [
+      "/projects/throwback-collage.webp"
+    ],
+    "links": [],
+    "url": "https://share.thevibecoder.co.in",
+    "updatedAt": "2026-12-17",
+    "order": 11
+  },
+  {
+    "slug": "lifafa-invites",
+    "name": "Lifafa Invites",
+    "tagline": "Wedding invite, RSVP and shagun in one WhatsApp link.",
+    "status": "open",
+    "kind": "tool",
+    "category": "Web app",
+    "featured": false,
+    "screenshots": [
+      "/projects/lifafa-invites.webp"
+    ],
+    "links": [],
+    "url": "https://shagun-lifafa.thevibecoder.co.in",
+    "updatedAt": "2026-12-17",
+    "order": 12
+  },
+  {
+    "slug": "live-pill",
+    "name": "Live Pill",
+    "tagline": "Live notch widgets for Android: scores, UPI, train status.",
+    "status": "development",
+    "kind": "tool",
+    "category": "Android",
+    "featured": false,
+    "screenshots": [
+      "/projects/live-pill.webp"
+    ],
+    "links": [],
+    "url": "https://pill.thevibecoder.co.in",
+    "updatedAt": "2026-12-17",
+    "order": 13
+  },
+  {
+    "slug": "divine-leaf",
+    "name": "Divine Leaf",
+    "tagline": "Online store for an organic henna brand.",
+    "status": "production",
+    "kind": "tool",
+    "category": "Website",
+    "featured": false,
+    "screenshots": [
+      "/projects/divine-leaf.webp"
+    ],
+    "links": [],
+    "url": "https://www.divineleaf.in",
+    "updatedAt": "2026-12-17",
+    "order": 14
   }
 ]
