@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Snapshot Paperclip issues into Supabase for /admin/projects (TVC-58). Runs on the VM every 15 min.
-Reads the Paperclip API on 127.0.0.1 only; writes with the Supabase service role. No secrets are printed."""
-import json, re, sys, urllib.request, urllib.parse, datetime
+"""Snapshot Paperclip issues for /admin/projects (TVC-58). Runs on the VM every 15 min.
+Reads the Paperclip API on 127.0.0.1 only and writes /var/lib/tvc-tracker/tracker.json (served by Caddy behind a bearer token).
+Also folds in this week's token usage from ~/.tvc/token-usage.json (TVC-60 endpoint output) for /admin (TVC-68). No secrets are printed."""
+import json, os, re, sys, urllib.request, datetime
 T = "/home/user/.tvc/"
 rd = lambda n: open(T + n).read().strip()
 KEY, CID = rd("board-key"), rd("company-id")
-SB = json.load(open(T + "supabase-reelfarm-keys.json"))
 API = "http://127.0.0.1:3100/api"
 
 def get(path):
@@ -51,16 +51,26 @@ for i in issues:
 if not rows:
     sys.exit("snapshot aborted: Paperclip returned no issues")
 
-def upsert(table, body, conflict):
-    r = urllib.request.Request(f"{SB['url']}/rest/v1/{table}?on_conflict={conflict}", data=json.dumps(body).encode(), method="POST",
-        headers={"apikey": SB["service_role"], "Authorization": "Bearer " + SB["service_role"], "Content-Type": "application/json",
-                 "Prefer": "resolution=merge-duplicates,return=minimal"})
-    urllib.request.urlopen(r, timeout=30).read()
+def token_summary(rows, top=10):
+    """Top agents and tickets this week with tokens, API-equivalent $ and budget, plus per-subscription totals (TVC-68)."""
+    try:
+        d = json.load(open(T + "token-usage.json"))
+        rep = d["companies"][CID]["report"]
+        bud = d["budgets"]
+    except Exception:
+        return None
+    titles = {r["identifier"]: r["title"] for r in rows}
+    row = lambda k, v, kind: {"total": v["total"], "usd": round(v["usd"], 2),
+                              "budget": bud.get(kind + "s", {}).get(k, bud["defaults"][kind])}
+    agents = sorted(({"name": v["name"], **row(k, v, "agent")} for k, v in rep["agents"].items()), key=lambda x: -x["total"])[:top]
+    tickets = sorted(({"identifier": v["identifier"], "title": titles.get(v["identifier"], ""), "open": v.get("open"), **row(k, v, "issue")}
+                      for k, v in rep["issues"].items()), key=lambda x: -x["total"])[:top]
+    return {"at": d.get("at"), "weekStart": rep["weekStart"], "agents": agents, "tickets": tickets,
+            "accounts": {k: {"total": v["total"], "usd": round(v["usd"], 2)} for k, v in rep["accounts"].items()}}
 
-upsert("tvc_tracker_issue", rows, "identifier")
-ids = ",".join('"%s"' % r["identifier"] for r in rows)
-d = urllib.request.Request(f"{SB['url']}/rest/v1/tvc_tracker_issue?identifier=not.in.({urllib.parse.quote(ids)})", method="DELETE",
-    headers={"apikey": SB["service_role"], "Authorization": "Bearer " + SB["service_role"]})
-urllib.request.urlopen(d, timeout=30).read()
-upsert("tvc_tracker_meta", [{"id": 1, "synced_at": rows[0]["synced_at"], "issue_count": len(rows)}], "id")
+# TVC-58 owner 2026-12-17: no database. Write the snapshot to a file Caddy serves at /tracker.json (bearer token).
+out = "/var/lib/tvc-tracker/tracker.json"
+with open(out + ".tmp", "w") as f:
+    json.dump({"syncedAt": rows[0]["synced_at"], "issues": rows, "tokens": token_summary(rows)}, f)
+os.replace(out + ".tmp", out)
 print(f"snapshot ok: {len(rows)} issues")
