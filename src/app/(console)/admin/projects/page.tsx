@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { needsOwner, plain, summarize, type Issue } from "@/lib/tracker";
-import { Card, Pill, stamp } from "../ui";
+import { accountLabel, budgetPct, budgetTone, tokens, usd, type TokenSummary } from "@/lib/tokens";
+import { Card, Pill, day, stamp } from "../ui";
 
 export const metadata: Metadata = { title: "Projects" };
 export const dynamic = "force-dynamic"; // reads the live snapshot; /admin is behind basic auth in src/proxy.ts
 
-async function load(): Promise<{ issues: Issue[]; syncedAt: string | null; stale?: boolean; error?: string }> {
+async function load(): Promise<{ issues: Issue[]; tokens?: TokenSummary | null; syncedAt: string | null; stale?: boolean; error?: string }> {
   // Owner 2026-12-17: no database. The VM writes a snapshot every 15 min and serves it read-only behind a bearer token.
   const url = process.env.TRACKER_URL;
   const token = process.env.TRACKER_TOKEN;
@@ -13,8 +14,8 @@ async function load(): Promise<{ issues: Issue[]; syncedAt: string | null; stale
   try {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
-    const { issues, syncedAt } = (await res.json()) as { issues: Issue[]; syncedAt: string | null };
-    return { issues, syncedAt, stale: !syncedAt || Date.now() - new Date(syncedAt).getTime() > 45 * 6e4 };
+    const { issues, syncedAt, tokens } = (await res.json()) as { issues: Issue[]; syncedAt: string | null; tokens?: TokenSummary | null };
+    return { issues, tokens, syncedAt, stale: !syncedAt || Date.now() - new Date(syncedAt).getTime() > 45 * 6e4 };
   } catch {
     return { issues: [], syncedAt: null, error: "Couldn't read the tracker right now." };
   }
@@ -31,7 +32,7 @@ function Line({ i, extra }: { i: Issue; extra?: string }) {
 }
 
 export default async function ProjectsPage() {
-  const { issues, syncedAt, stale, error } = await load();
+  const { issues, tokens: usage, syncedAt, stale, error } = await load();
   const groups = summarize(issues);
   const owner = needsOwner(issues);
   return (
@@ -58,6 +59,8 @@ export default async function ProjectsPage() {
           </ol>
         )}
       </Card>
+
+      <TokenUsage usage={usage} />
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {groups.map((g) => (
@@ -98,5 +101,75 @@ export default async function ProjectsPage() {
         ))}
       </div>
     </>
+  );
+}
+
+const barColor = { ok: "bg-data", warn: "bg-accent", bad: "bg-bad" } as const;
+
+function Meter({ total, budget }: { total: number; budget: number }) {
+  const pct = budgetPct({ total, budget });
+  return (
+    <div className="mt-1 flex items-center gap-3">
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={`${pct}% of the weekly budget used`}>
+        <div className={`h-full ${barColor[budgetTone(pct)]}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+      </div>
+      <span className={`w-14 text-right font-medium ${pct >= 100 ? "text-bad" : ""}`}>{pct}%</span>
+    </div>
+  );
+}
+
+function Usage({ title, sub, total, usd: cost, budget }: { title: string; sub?: string; total: number; usd: number; budget: number }) {
+  return (
+    <li className="py-3">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="min-w-0 font-medium">{title}</p>
+        <p className="flex-none text-muted">{tokens(total)} tokens · {usd(cost)}</p>
+      </div>
+      {sub && <p className="text-muted">{sub}</p>}
+      <Meter total={total} budget={budget} />
+    </li>
+  );
+}
+
+function TokenUsage({ usage }: { usage?: TokenSummary | null }) {
+  if (!usage) {
+    return (
+      <Card title="Token usage this week" className="mt-6">
+        <p className="text-muted">Token usage is not available yet. It appears here after the next update.</p>
+      </Card>
+    );
+  }
+  const accounts = Object.entries(usage.accounts).sort((a, b) => b[1].total - a[1].total);
+  return (
+    <Card title="Token usage this week" aside={`Since ${day(usage.weekStart)}${usage.at ? `, as of ${stamp(usage.at)}` : ""}`} className="mt-6">
+      <p className="text-muted">
+        Dollars are what the same tokens would cost at Claude list prices (we pay a flat subscription). The bar shows the share of each weekly budget used; at 80% a warning goes on the task, at 100% non-urgent work pauses.
+      </p>
+      <h3 className="mt-4 font-semibold">By subscription</h3>
+      <ul className="divide-y divide-surface-2">
+        {accounts.map(([k, v]) => (
+          <li key={k} className="flex items-baseline justify-between gap-4 py-2">
+            <span>{accountLabel(k)}</span>
+            <span className="text-muted">{tokens(v.total)} tokens · {usd(v.usd)}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-2 grid gap-x-8 md:grid-cols-2">
+        <div>
+          <h3 className="mt-4 font-semibold">Top agents</h3>
+          <ol className="divide-y divide-surface-2">
+            {usage.agents.map((a) => <Usage key={a.name} title={a.name} total={a.total} usd={a.usd} budget={a.budget} />)}
+          </ol>
+        </div>
+        <div>
+          <h3 className="mt-4 font-semibold">Top tasks</h3>
+          <ol className="divide-y divide-surface-2">
+            {usage.tickets.map((t) => (
+              <Usage key={t.identifier} title={plain(t.title) || t.identifier} sub={t.open === false ? "Finished" : undefined} total={t.total} usd={t.usd} budget={t.budget} />
+            ))}
+          </ol>
+        </div>
+      </div>
+    </Card>
   );
 }
