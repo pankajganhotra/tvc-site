@@ -10,6 +10,7 @@ const PACKAGES: Record<string, string> = {
   launch: "Launch package ($900)",
   build: "Build package ($3,200)",
   ship: "Ship package ($4,800)",
+  "ai-chat": "AI chat add-on ($200)",
 };
 
 const field = "mt-2 min-h-12 w-full rounded-xl border border-[var(--glass-line)] bg-surface px-4 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";

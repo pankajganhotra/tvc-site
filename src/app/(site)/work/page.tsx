@@ -73,6 +73,24 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             </li>
           ))}
         </ul>
+        <div id="ai-chat" className="glass mt-6 flex scroll-mt-6 flex-col gap-6 rounded-[var(--radius-card)] p-8 md:flex-row md:items-center md:justify-between">
+          <div className="min-w-0 max-w-[65ch]">
+            <p className="text-small text-accent-text">Optional extra, with any package</p>
+            <h3 className="mt-1 text-lead font-semibold">AI chat that answers your customers 24/7 and captures leads</h3>
+            <p className="mt-3 text-small text-muted">
+              A chat bubble on every page answers your common questions (prices, timings, location, booking) at any hour. When it can&apos;t answer, it takes the
+              visitor&apos;s name and phone or email and sends the lead to you. Fixed answers we write with you: no monthly fee, no AI bill. Want it to answer from
+              your whole site using AI? We quote that per project, from $350.
+            </p>
+          </div>
+          <div className="shrink-0 md:text-right">
+            <p className="text-[clamp(2rem,2rem+1vw,2.5rem)] leading-none font-semibold tracking-[-0.04em]">+$200</p>
+            <p className="mt-2 text-small text-faint">one-time, 2 working days</p>
+            <Link href="/?package=ai-chat#contact" className={`${button} mt-4 rounded-full border border-[var(--glass-line)] font-medium`}>
+              Ask about the chat
+            </Link>
+          </div>
+        </div>
         <p className="mt-6 text-small text-faint">Prices in USD. Final quote after a 20-minute call. 50% to start.</p>
       </section>
     </>
